@@ -378,7 +378,7 @@ Seguir para as próximas fases e montar o preview YAML com o campo `media_id: nu
 - Se aluno declarar IDs: confirmar via `GET /{ad_id}` que existem.
 - Se aluno pedir "lista os criativos disponíveis": chamar Graph API e listar últimos 20 com nomes/IDs.
 
-**7.3. Copy do anúncio**
+**7.4. Copy do anúncio**
 Para cada anúncio, pedir:
 - Headline (título curto)
 - Primary text (corpo)
@@ -404,7 +404,7 @@ Regras de montagem:
 - Nunca perguntar ao aluno se quer ou não usar UTMs. São sempre aplicados.
 - Nunca deixar o aluno digitar os UTMs manualmente. A skill monta automaticamente.
 
-**7.4. Geração de copy por IA**
+**7.5. Geração de copy por IA**
 Se aluno pedir explicitamente "me ajuda com a copy" ou "gera variações", instruir que a geração de copy está fora do escopo desta skill. O aluno traz a copy pronta ou usa o método e a ferramenta que preferir. NÃO gerar copy aqui.
 
 ### Fase 8. Posicionamentos
