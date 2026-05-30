@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instalação do Pixel · Tráfego com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF7F2;
+  --paper-warm: #F4EFE5;
+  --paper-deep: #EBE3D2;
+  --ink: #1C1B1A;
+  --ink-soft: #3A3833;
+  --ink-mute: #6B6760;
+  --rule: #D9D0BD;
+  --rule-soft: #E8E2D5;
+  --olive: #3D5240;
+  --olive-deep: #2C3D2E;
+  --olive-light: #6B7F5C;
+  --terra: #C5704A;
+  --terra-deep: #A85A38;
+  --terra-light: #E8B89A;
+  --gold: #B8923F;
+  --shadow-sm: 0 1px 2px rgba(28,27,26,.06);
+  --shadow-md: 0 4px 16px rgba(28,27,26,.08);
+  --shadow-lg: 0 16px 48px rgba(28,27,26,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(28,27,26,.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display, h1, h2, h3, .num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.03em; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2rem; margin-bottom: 0.75rem; }
+h4 { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--olive-deep); }
+
+p { margin-bottom: 1.1rem; }
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; color: var(--ink-soft); }
+
+a {
+  color: var(--terra-deep);
+  text-decoration: none;
+  border-bottom: 1px solid var(--terra-light);
+  transition: all .2s ease;
+}
+a:hover { color: var(--olive); border-bottom-color: var(--olive); }
+
+code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: .85em;
+  background: var(--paper-warm);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-soft);
+  color: var(--olive-deep);
+}
+
+blockquote {
+  border-left: 3px solid var(--terra);
+  padding: 0.5rem 1.25rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--ink-soft);
+  background: rgba(197,112,74,0.04);
+  border-radius: 0 6px 6px 0;
+}
+
+ul, ol { margin: 1rem 0 1.25rem 0; padding-left: 1.5rem; }
+li { margin-bottom: .5rem; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 4rem 0; position: relative; }
+section + section { border-top: 1px solid var(--rule-soft); }
+
+.section-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--terra);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+.hero {
+  padding: 6rem 0 4rem 0;
+  text-align: left;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--olive);
+}
+
+.hero h1 .accent {
+  font-style: italic;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.hero-tagline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 2rem;
+  max-width: 700px;
+}
+
+.hero-meta {
+  margin-top: 3rem;
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+}
+
+.hero-meta span strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--olive);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.progresso {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 0.75rem 0;
+  backdrop-filter: blur(8px);
+}
+
+.progresso-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.progresso-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.progresso-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progresso-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--olive), var(--olive-light));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.progresso-count {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.progresso-count span { color: var(--terra); }
+
+.toc {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  margin: 3rem 0;
+}
+
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.25rem;
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.6rem 2rem;
+  counter-reset: toc;
+}
+
+.toc li {
+  counter-increment: toc;
+  margin: 0;
+  padding-left: 2rem;
+  position: relative;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--terra);
+  font-weight: 600;
+}
+
+.toc a {
+  color: var(--ink-soft);
+  border-bottom: none;
+  transition: color .2s ease;
+}
+
+.toc a:hover { color: var(--olive); }
+
+.info {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.info-label {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--paper);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.info svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+
+.info-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* ============ TABELAS ============ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  background: var(--paper);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+th {
+  background: var(--paper-deep);
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+tr:last-child td { border-bottom: none; }
+
+/* ============ PIXEL ID COPIA ============ */
+.pixel-id-box {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.pixel-id-box .id-text {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.pixel-id-box .btn-copy-mini {
+  background: var(--terra);
+  color: var(--paper);
+  border: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.pixel-id-box .btn-copy-mini:hover { background: var(--terra-deep); }
+.pixel-id-box .btn-copy-mini.copiado { background: var(--olive); }
+.pixel-id-box .btn-copy-mini.copiado::before { content: "✓ "; }
+
+/* ============ PLATAFORMA CARDS ============ */
+.plataformas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.plataforma {
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.plataforma.concluido {
+  background: rgba(61, 82, 64, 0.04);
+  border-color: var(--olive-light);
+}
+
+.plataforma-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.plataforma-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--terra);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.plataforma.concluido .plataforma-num { color: var(--olive); }
+
+.plataforma-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0;
+  flex: 1;
+}
+
+.plataforma-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.plataforma-meta span { display: inline-block; margin-right: 1rem; }
+.plataforma-meta strong { color: var(--olive); font-weight: 600; }
+
+.plataforma-why {
+  background: var(--paper-warm);
+  padding: 0.85rem 1.1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--terra);
+}
+
+.plataforma-why strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.plataforma-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  counter-reset: steps;
+}
+
+.plataforma-steps li {
+  counter-increment: steps;
+  position: relative;
+  padding: 0.6rem 0 0.6rem 2.5rem;
+  margin: 0;
+  border-bottom: 1px dashed var(--rule-soft);
+  font-size: 0.95rem;
+}
+
+.plataforma-steps li:last-child { border-bottom: none; }
+
+.plataforma-steps li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--terra);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagrama {
+  margin: 1.5rem 0;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 10px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.diagrama-label {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  background: var(--paper);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 600;
+}
+
+.diagrama svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+
+.diagrama-caption {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.plataforma-check {
+  background: rgba(61, 82, 64, 0.04);
+  border: 1px solid rgba(61, 82, 64, 0.15);
+  padding: 0.85rem 1.1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--olive-deep);
+}
+
+.plataforma-check strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.35rem;
+}
+
+.plataforma-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.plataforma-doc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--terra-deep);
+}
+
+.btn-concluido {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--paper-warm);
+  color: var(--olive-deep);
+  border: 1px solid var(--olive-light);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-concluido:hover {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.plataforma.concluido .btn-concluido {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.plataforma.concluido .btn-concluido::before { content: "✓ "; }
+
+.footer {
+  background: var(--paper-warm);
+  border-top: 1px solid var(--rule);
+  padding: 3rem 0;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer p { font-size: 0.9rem; color: var(--ink-mute); font-style: italic; margin-bottom: 0.5rem; }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); margin-top: 1rem; }
+
+@media print {
+  .progresso, .btn-concluido, .btn-copy-mini { display: none; }
+  body { background: white; }
+  .plataforma { break-inside: avoid; box-shadow: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 2rem 0; }
+  section { padding: 2.5rem 0; }
+  .plataforma { padding: 1.25rem 1.25rem; }
+  .plataforma-header { flex-direction: column; gap: 0.5rem; }
+  .plataforma-num { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- INDICADOR DE PROGRESSO -->
+<div class="progresso">
+  <div class="progresso-wrap">
+    <span class="progresso-label">Progresso</span>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="progresso-fill" style="width: 0%"></div>
+    </div>
+    <span class="progresso-count"><span id="progresso-atual">0</span>/7</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Bônus 3 · Tráfego com IA</p>
+    <h1>Instalação do <span class="accent">Pixel</span></h1>
+    <p class="hero-tagline">Conecte sua página de vendas e seu checkout ao algoritmo do Meta. Cobertura para 7 plataformas, entre checkouts e criadores de página, mais HTML direto.</p>
+    <div class="hero-meta">
+      <span><strong>7</strong>plataformas cobertas</span>
+      <span><strong>5 a 10 min</strong>por plataforma</span>
+      <span><strong>2</strong>etapas do funil (página + checkout)</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section style="padding-top: 1rem;">
+  <div class="wrap">
+    <div class="toc">
+      <p class="toc-title">Sumário</p>
+      <ol>
+        <li><a href="#conceitos">Conceitos do Pixel</a></li>
+        <li><a href="#hotmart">Instalar na Hotmart (checkout)</a></li>
+        <li><a href="#kiwify">Instalar na Kiwify (checkout)</a></li>
+        <li><a href="#wordpress">Instalar no WordPress</a></li>
+        <li><a href="#cartpanda">Instalar na Cartpanda (checkout)</a></li>
+        <li><a href="#hotmart-pages">Instalar no Hotmart Pages</a></li>
+        <li><a href="#elementor">Instalar no Elementor</a></li>
+        <li><a href="#lovable">Instalar no Lovable</a></li>
+        <li><a href="#validacao">Validação final</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 0. CONCEITOS DO PIXEL -->
+<section id="conceitos">
+  <div class="wrap">
+    <span class="section-num">Seção 00 · Antes de instalar</span>
+    <h2>O que é o Pixel e por que ele importa</h2>
+
+    <p>O Pixel é o tradutor entre o que acontece no seu site e o algoritmo do Meta. Toda vez que alguém visita uma página, clica em "comprar" ou conclui uma compra, o Pixel envia esse evento para a Meta. O algoritmo usa esses sinais para entender quem é o seu comprador ideal e mostrar seus anúncios para pessoas parecidas.</p>
+
+    <p><strong>Sem Pixel funcionando, o algoritmo é cego.</strong> A campanha ainda roda, ainda gasta verba, mas a otimização vira tiro no escuro porque o Meta não recebe o sinal de quem realmente comprou.</p>
+
+    <h3>O fluxo completo</h3>
+
+    <div class="info">
+      <span class="info-label">Como o Pixel conecta tudo</span>
+      <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo do Pixel do site até o algoritmo do Meta">
+        <rect fill="var(--paper-warm)" stroke="var(--rule)" stroke-width="1" x="20" y="60" width="140" height="80" rx="8"/>
+        <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="62" y="95">Site</text>
+        <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" x="48" y="115">SEU CHECKOUT</text>
+        <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="40" y="130">Hotmart, Kiwify, etc.</text>
+
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 165 100 L 195 100"/>
+        <polygon fill="var(--terra)" points="200,100 190,96 190,104"/>
+
+        <rect fill="var(--terra-light)" stroke="var(--terra)" stroke-width="1.5" x="205" y="60" width="140" height="80" rx="8"/>
+        <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="247" y="92">Pixel</text>
+        <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="9" x="220" y="112">DISPARA EVENTO</text>
+        <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="220" y="128">PageView, Purchase</text>
+
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 350 100 L 380 100"/>
+        <polygon fill="var(--terra)" points="385,100 375,96 375,104"/>
+
+        <rect fill="var(--olive)" stroke="var(--olive-deep)" stroke-width="1.5" x="390" y="60" width="140" height="80" rx="8"/>
+        <text fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="412" y="92">Meta</text>
+        <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="404" y="112">RECEBE E PROCESSA</text>
+        <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="11" x="402" y="128">Events Manager</text>
+
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 535 100 L 565 100"/>
+        <polygon fill="var(--terra)" points="570,100 560,96 560,104"/>
+
+        <rect fill="var(--olive-deep)" stroke="var(--olive-deep)" stroke-width="1.5" x="575" y="60" width="125" height="80" rx="8"/>
+        <text fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" x="600" y="92">Algoritmo</text>
+        <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="592" y="112">OTIMIZA CAMPANHA</text>
+        <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="11" x="588" y="128">Acha compradores</text>
+
+        <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="11" x="120" y="175">Se qualquer um desses 4 elos falhar, a campanha entrega para o público errado.</text>
+      </svg>
+      <p class="info-caption">A instalação do Pixel acontece no elo Site → Pixel. As 3 etapas seguintes a Meta faz sozinha.</p>
+    </div>
+
+    <h3>Tipos de evento</h3>
+
+    <p>Existem 2 tipos de evento que você precisa entender:</p>
+
+    <table>
+      <thead>
+        <tr><th>Tipo</th><th>O que é</th><th>Quando dispara</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pixel-base (PageView)</strong></td>
+          <td>Evento automático que vem com qualquer instalação do Pixel</td>
+          <td>Toda vez que alguém abre uma página onde o Pixel está instalado</td>
+        </tr>
+        <tr>
+          <td><strong>InitiateCheckout</strong></td>
+          <td>Evento customizado de "iniciou processo de compra"</td>
+          <td>Pessoa clicou no botão Comprar e entrou no checkout</td>
+        </tr>
+        <tr>
+          <td><strong>Purchase</strong></td>
+          <td>Evento customizado de "concluiu a compra"</td>
+          <td>Pagamento aprovado, página de obrigado carregou</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>A campanha de Sales otimiza pelo <strong>Purchase</strong>. Sem Purchase disparando, a campanha entra em modo proxy (otimiza por outro sinal correlacionado) e o CPA dispara.</p>
+
+    <h3>O seu Pixel ID</h3>
+
+    <p>Pega o Pixel ID que você criou na Etapa 8 do Bônus 2. Tem 15 a 16 dígitos numéricos. Cola aqui para copiar rápido:</p>
+
+    <div class="pixel-id-box">
+      <span class="id-text" id="pixel-id-text">Cole seu Pixel ID aqui (15 a 16 dígitos)</span>
+      <button class="btn-copy-mini" onclick="copiarPixelId()">Copiar</button>
+    </div>
+
+    <p class="info-caption" style="text-align: left; margin-top: -0.5rem;">O valor fica salvo localmente no seu navegador. Toda vez que abrir esta página, ele aparece de novo. Útil para colar em cada plataforma sem ter que voltar no Business Manager.</p>
+
+    <h3>Como testar se está disparando</h3>
+
+    <p>Depois de instalar em qualquer plataforma, você confirma se funcionou com 2 ferramentas:</p>
+
+    <ol>
+      <li><strong>Pixel Helper</strong> (extensão Chrome gratuita). Instala uma vez, fica para sempre. Quando você abre uma página com Pixel, o ícone fica verde e mostra os eventos disparando em tempo real.</li>
+      <li><strong>Events Manager &gt; Testar Eventos</strong>. Você cola a URL do seu site, abre num navegador, e vê os eventos chegando ao vivo na Meta.</li>
+    </ol>
+
+    <p>Estes 2 caminhos aparecem em detalhe na Seção de Validação final, depois das 4 plataformas.</p>
+
+  </div>
+</section>
+
+<!-- SEÇÃO 1. POR PLATAFORMA -->
+<section>
+  <div class="wrap">
+    <span class="section-num">Seção 01 · Mão na massa</span>
+    <h2>Instalação por plataforma</h2>
+
+    <p>Escolha a plataforma onde seu produto está hospedado. Você não precisa fazer as 4. Quando concluir, marque o card para acompanhar o progresso no topo da página.</p>
+
+    <blockquote>
+      Os diagramas em cada card ilustram a tela e o caminho a seguir. Não são fotos das telas reais da plataforma (que mudam com frequência), são representações fiéis dos campos e botões que você vai encontrar.
+    </blockquote>
+
+    <div class="plataformas">
+
+      <!-- HOTMART -->
+      <div class="plataforma" id="hotmart" data-plataforma="1">
+        <div class="plataforma-header">
+          <span class="plataforma-num">01</span>
+          <h3 class="plataforma-title">Hotmart</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> app-vlc.hotmart.com</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          A Hotmart hospeda checkout e página de obrigado de muitos infoprodutos. Sem Pixel instalado, eventos de InitiateCheckout e Purchase não chegam à Meta.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse o painel Hotmart e entre no produto que você quer rastrear.</li>
+          <li>No menu lateral, clique em <strong>Configurações</strong>.</li>
+          <li>Na lista de opções, vá até <strong>Pixel de rastreio</strong> (em alguns layouts aparece como "Ferramentas &gt; Pixels").</li>
+          <li>Clique em <strong>Adicionar Pixel</strong> e selecione <strong>Facebook Pixel</strong>.</li>
+          <li>Cole o seu <strong>Pixel ID</strong> de 15 a 16 dígitos.</li>
+          <li>Marque os eventos que você quer rastrear: <strong>PageView</strong>, <strong>InitiateCheckout</strong>, <strong>Purchase</strong>.</li>
+          <li>Salve.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Configuração de Pixel · Hotmart</span>
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de configuração de Pixel na Hotmart">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="240" rx="10"/>
+            <rect fill="var(--paper-warm)" x="20" y="20" width="170" height="240" rx="10 0 0 10"/>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em" x="36" y="48">PRODUTO</text>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="36" y="76">Dashboard</text>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="36" y="96">Vendas</text>
+            <rect fill="var(--paper-deep)" x="28" y="108" width="154" height="28" rx="4"/>
+            <text fill="var(--terra-deep)" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" x="36" y="127">Configurações</text>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-size="11" x="50" y="148">Pixel de rastreio</text>
+            <circle fill="var(--terra)" cx="44" cy="144" r="3"/>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-size="11" x="50" y="168">Webhook</text>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-size="11" x="50" y="188">API</text>
+
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" x="210" y="50">Adicionar Pixel</text>
+            <line stroke="var(--rule-soft)" stroke-width="1" x1="210" y1="62" x2="560" y2="62"/>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="210" y="86">PLATAFORMA</text>
+            <rect fill="white" stroke="var(--terra)" stroke-width="1.5" x="210" y="92" width="200" height="30" rx="4"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" x="220" y="112">Facebook Pixel</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="210" y="148">PIXEL ID</text>
+            <rect fill="white" stroke="var(--rule)" stroke-width="1" x="210" y="154" width="340" height="30" rx="4"/>
+            <text fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" x="220" y="174">1234567890123456</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="210" y="206">EVENTOS A RASTREAR</text>
+            <rect fill="var(--terra-light)" x="210" y="214" width="80" height="22" rx="11"/>
+            <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" x="222" y="229">PAGEVIEW</text>
+            <rect fill="var(--terra-light)" x="296" y="214" width="120" height="22" rx="11"/>
+            <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" x="304" y="229">INITIATECHECKOUT</text>
+            <rect fill="var(--terra-light)" x="422" y="214" width="78" height="22" rx="11"/>
+            <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" x="438" y="229">PURCHASE</text>
+          </svg>
+          <p class="diagrama-caption">O painel Hotmart varia de layout, mas a essência é a mesma: Pixel ID + lista de eventos.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          Abra a página do produto numa aba anônima. O Pixel Helper (extensão Chrome) deve mostrar o evento <code>PageView</code> disparando. Depois, faça uma compra teste com Pix (cancele depois) para ver <code>InitiateCheckout</code> e <code>Purchase</code> também.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://help.hotmart.com" class="plataforma-doc" target="_blank">Doc oficial Hotmart →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(1)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- KIWIFY -->
+      <div class="plataforma" id="kiwify" data-plataforma="2">
+        <div class="plataforma-header">
+          <span class="plataforma-num">02</span>
+          <h3 class="plataforma-title">Kiwify</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> dashboard.kiwify.com.br</span><span><strong>Tempo:</strong> 4 min</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          A Kiwify é uma das plataformas mais simples para conectar o Pixel. Os eventos PageView, InitiateCheckout e Purchase disparam automaticamente assim que o ID é configurado.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse <code>dashboard.kiwify.com.br</code> e entre no produto.</li>
+          <li>No menu lateral, vá em <strong>Configurações</strong>.</li>
+          <li>Procure a aba <strong>Pixels &amp; Tracking</strong> (ou similar).</li>
+          <li>Clique em <strong>Adicionar Pixel</strong>.</li>
+          <li>Escolha <strong>Meta Pixel</strong> e cole o seu Pixel ID.</li>
+          <li>Marque a opção <strong>Disparar Purchase no PIX confirmado</strong> (importante, se ignorar, só dispara em cartão).</li>
+          <li>Salve.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Pixels & Tracking · Kiwify</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de Pixels e Tracking na Kiwify">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" x="60" y="56">Pixels &amp; Tracking</text>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="11" x="60" y="74">Adicione pixels para rastrear conversões</text>
+            <line stroke="var(--rule-soft)" stroke-width="1" x1="60" y1="90" x2="540" y2="90"/>
+
+            <rect fill="var(--paper-warm)" stroke="var(--terra)" stroke-width="1.5" x="60" y="110" width="220" height="100" rx="8"/>
+            <circle fill="var(--olive)" cx="86" cy="138" r="14"/>
+            <text fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" x="80" y="143">f</text>
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" x="110" y="135">Meta Pixel</text>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" x="110" y="149">FACEBOOK · INSTAGRAM</text>
+            <rect fill="var(--ink)" x="74" y="170" width="200" height="22" rx="4"/>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="84" y="185">1234567890123456</text>
+
+            <rect fill="var(--paper-warm)" stroke="var(--rule)" stroke-width="1" x="300" y="110" width="220" height="100" rx="8"/>
+            <text fill="var(--ink-mute)" font-family="Fraunces, Georgia, serif" font-size="13" x="324" y="148">+ Adicionar Pixel</text>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" x="320" y="170">GOOGLE · TIKTOK · OUTROS</text>
+
+            <rect fill="rgba(61,82,64,0.1)" stroke="var(--olive-light)" stroke-width="1" x="60" y="226" width="480" height="0" rx="4"/>
+          </svg>
+          <p class="diagrama-caption">Na Kiwify, o card do Meta Pixel já mostra o status do Pixel logo que cola o ID.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          A Kiwify mostra status visual ao lado do Pixel (verde = ativo, vermelho = erro). Confirme também no Events Manager &gt; Visão geral. Eventos devem aparecer em 5 minutos.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://ajuda.kiwify.com.br" class="plataforma-doc" target="_blank">Doc oficial Kiwify →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(2)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- WORDPRESS -->
+      <div class="plataforma" id="wordpress" data-plataforma="3">
+        <div class="plataforma-header">
+          <span class="plataforma-num">03</span>
+          <h3 class="plataforma-title">WordPress (com ou sem WooCommerce)</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> seusite.com/wp-admin</span><span><strong>Tempo:</strong> 10 min</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          O WordPress não tem campo nativo de Pixel. Você precisa instalar via plugin ou via Google Tag Manager. O caminho do plugin é mais simples e cobre WooCommerce sem código.
+        </div>
+
+        <h4>Caminho recomendado: plugin PixelYourSite (gratuito)</h4>
+
+        <ol class="plataforma-steps">
+          <li>Acesse <code>seusite.com/wp-admin</code>.</li>
+          <li>No menu lateral, vá em <strong>Plugins &gt; Adicionar novo</strong>.</li>
+          <li>Busque por <strong>PixelYourSite</strong>.</li>
+          <li>Clique em <strong>Instalar Agora</strong> e depois em <strong>Ativar</strong>.</li>
+          <li>No menu lateral aparece um item novo: <strong>PixelYourSite</strong>. Clique nele.</li>
+          <li>Em <strong>Facebook Pixel</strong>, cole o seu Pixel ID.</li>
+          <li>Marque <strong>PageView</strong>, <strong>InitiateCheckout</strong> e <strong>Purchase</strong> (se tiver WooCommerce, os eventos de WooCommerce também aparecem).</li>
+          <li>Em <strong>Configurações &gt; Geral</strong>, marque <strong>Enable Pixel</strong>.</li>
+          <li>Salve.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">PixelYourSite · WordPress Admin</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Configuração do plugin PixelYourSite no WordPress">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+            <rect fill="var(--ink)" x="20" y="20" width="560" height="32" rx="10 10 0 0"/>
+            <text fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600" x="40" y="40">PixelYourSite</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="120" y="40">/ Facebook Pixel</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="84">FACEBOOK PIXEL ID</text>
+            <rect fill="white" stroke="var(--terra)" stroke-width="1.5" x="60" y="92" width="480" height="32" rx="4"/>
+            <text fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="12" x="72" y="113">1234567890123456</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="148">EVENTOS PADRÃO</text>
+            <rect fill="var(--paper-warm)" x="60" y="156" width="100" height="30" rx="4"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="74" y="175">☑ PageView</text>
+            <rect fill="var(--paper-warm)" x="170" y="156" width="140" height="30" rx="4"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="184" y="175">☑ InitiateCheckout</text>
+            <rect fill="var(--paper-warm)" x="320" y="156" width="100" height="30" rx="4"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="334" y="175">☑ Purchase</text>
+
+            <rect fill="rgba(61,82,64,0.08)" stroke="var(--olive-light)" stroke-width="1" x="60" y="198" width="480" height="32" rx="4"/>
+            <circle fill="var(--olive)" cx="78" cy="214" r="6"/>
+            <text fill="var(--olive-deep)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" x="92" y="218">PIXEL ATIVO · EVENTOS DISPARANDO</text>
+          </svg>
+          <p class="diagrama-caption">O plugin PixelYourSite mostra um indicador verde de "Pixel ativo" quando tudo está OK.</p>
+        </div>
+
+        <h4>Caminho alternativo: Google Tag Manager (avançado)</h4>
+
+        <p>Se você já usa Tag Manager para outros pixels (Google Analytics, TikTok), pode adicionar o Meta Pixel como tag de "Custom HTML" no GTM e configurar os triggers para PageView, InitiateCheckout e Purchase. Mais flexível, mas exige mais conhecimento técnico. Para a maioria dos casos, o plugin é suficiente.</p>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          Abra qualquer página do seu site numa aba anônima e veja o Pixel Helper indicando o PageView. Se tiver WooCommerce, faça um pedido teste (use o modo de teste do gateway) e confirme InitiateCheckout no checkout e Purchase na página de obrigado.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://www.pixelyoursite.com" class="plataforma-doc" target="_blank">Doc oficial PixelYourSite →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(3)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- CARTPANDA -->
+      <div class="plataforma" id="cartpanda" data-plataforma="4">
+        <div class="plataforma-header">
+          <span class="plataforma-num">04</span>
+          <h3 class="plataforma-title">Cartpanda</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> app.cartpanda.com</span><span><strong>Tempo:</strong> 4 min</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          A Cartpanda é uma plataforma de checkout que se conecta a páginas externas (próprio site, ClickFunnels, etc.). O Pixel precisa estar no checkout para registrar Purchase quando o pagamento for aprovado.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse <code>app.cartpanda.com</code> e entre na sua loja.</li>
+          <li>No menu lateral, vá em <strong>Configurações &gt; Pixels e Conversões</strong>.</li>
+          <li>Clique em <strong>Adicionar Pixel</strong>.</li>
+          <li>Escolha <strong>Facebook (Meta) Pixel</strong>.</li>
+          <li>Cole o seu Pixel ID.</li>
+          <li>Marque os eventos desejados: <strong>ViewContent</strong>, <strong>InitiateCheckout</strong>, <strong>Purchase</strong>.</li>
+          <li>Salve.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Pixels e Conversões · Cartpanda</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de Pixels e Conversões na Cartpanda">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" x="60" y="56">Adicionar Pixel</text>
+            <line stroke="var(--rule-soft)" stroke-width="1" x1="60" y1="72" x2="540" y2="72"/>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="96">PLATAFORMA</text>
+            <rect fill="white" stroke="var(--terra)" stroke-width="1.5" x="60" y="104" width="220" height="32" rx="4"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="12" font-weight="600" x="72" y="124">Facebook (Meta) Pixel</text>
+            <polygon fill="var(--terra)" points="266,118 274,118 270,124"/>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="300" y="96">ID DO PIXEL</text>
+            <rect fill="white" stroke="var(--rule)" stroke-width="1" x="300" y="104" width="240" height="32" rx="4"/>
+            <text fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" x="312" y="125">1234567890123456</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="166">EVENTOS A DISPARAR</text>
+            <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="60" y="174" width="120" height="40" rx="6"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="74" y="199">☑ ViewContent</text>
+            <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="190" y="174" width="150" height="40" rx="6"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="204" y="199">☑ InitiateCheckout</text>
+            <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="350" y="174" width="120" height="40" rx="6"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="370" y="199">☑ Purchase</text>
+
+            <rect fill="var(--olive)" x="60" y="226" width="120" height="14" rx="4" opacity="0"/>
+            <rect fill="var(--terra)" x="440" y="226" width="100" height="14" rx="4"/>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" x="470" y="236">SALVAR</text>
+          </svg>
+          <p class="diagrama-caption">Na Cartpanda, ViewContent é importante para registrar visitantes da página de checkout antes de iniciar a compra.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          A Cartpanda mostra um indicador de status no card do Pixel após salvar. Confirme também rodando um pedido teste com PIX (cancele em seguida). Os 3 eventos devem aparecer no Events Manager em até 5 minutos.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://ajuda.cartpanda.com" class="plataforma-doc" target="_blank">Doc oficial Cartpanda →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(4)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- HOTMART PAGES -->
+      <div class="plataforma" id="hotmart-pages" data-plataforma="5">
+        <div class="plataforma-header">
+          <span class="plataforma-num">05</span>
+          <h3 class="plataforma-title">Hotmart Pages (criador de página)</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> app-vlc.hotmart.com</span><span><strong>Tempo:</strong> 4 min</span><span><strong>Para:</strong> página de vendas</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          O Hotmart Pages hospeda sua página de vendas e captura antes do checkout. É onde o Meta registra <code>PageView</code> e <code>ViewContent</code> e mede quem visualizou sua oferta. Sem Pixel aqui, o algoritmo perde o sinal de visitante.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse o painel Hotmart e abra a página que você criou no <strong>Hotmart Pages</strong>.</li>
+          <li>Clique em <strong>Editar página</strong>.</li>
+          <li>No editor, abra <strong>Configurações da página</strong> (ícone de engrenagem no topo).</li>
+          <li>Vá até a aba <strong>Pixels e códigos</strong> (em alguns layouts aparece como "Scripts" ou "Códigos do head").</li>
+          <li>Cole o seu Pixel ID em <strong>Facebook Pixel</strong>.</li>
+          <li>Marque os eventos: <strong>PageView</strong> (sempre) e <strong>ViewContent</strong> (para página de vendas).</li>
+          <li>Salve e publique a página.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Configurações da página · Hotmart Pages</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Configurações de Pixel no Hotmart Pages">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" x="60" y="56">Configurações da página</text>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.1em" x="60" y="74">PIXELS E CÓDIGOS</text>
+            <line stroke="var(--rule-soft)" stroke-width="1" x1="60" y1="86" x2="540" y2="86"/>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="110">FACEBOOK PIXEL ID</text>
+            <rect fill="white" stroke="var(--terra)" stroke-width="1.5" x="60" y="118" width="480" height="32" rx="4"/>
+            <text fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="11" x="72" y="139">1234567890123456</text>
+
+            <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="170">EVENTOS DESTA PÁGINA</text>
+            <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="60" y="178" width="120" height="36" rx="6"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="80" y="201">☑ PageView</text>
+            <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="190" y="178" width="140" height="36" rx="6"/>
+            <text fill="var(--ink)" font-family="Newsreader, Georgia, serif" font-size="11" x="210" y="201">☑ ViewContent</text>
+
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="11" x="60" y="234">Página de vendas e captura: PageView (entrada) e ViewContent (visualização da oferta)</text>
+          </svg>
+          <p class="diagrama-caption">No Hotmart Pages, o Pixel mora dentro das configurações de cada página individualmente.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          Publique a página, abra em uma aba anônima e confira no Pixel Helper. O <code>PageView</code> deve aparecer assim que a página carrega. Se for página de vendas, depois de alguns segundos o <code>ViewContent</code> também dispara.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://help.hotmart.com" class="plataforma-doc" target="_blank">Doc oficial Hotmart Pages →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(5)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ELEMENTOR -->
+      <div class="plataforma" id="elementor" data-plataforma="6">
+        <div class="plataforma-header">
+          <span class="plataforma-num">06</span>
+          <h3 class="plataforma-title">WordPress + Elementor (criador de página)</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> seusite.com/wp-admin</span><span><strong>Tempo:</strong> 6 min</span><span><strong>Para:</strong> página de vendas</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          O Elementor é o construtor mais usado no WordPress para landing pages e páginas de vendas. Se você já tem o plugin <strong>PixelYourSite</strong> instalado (Card 03), o Pixel já dispara em qualquer página, incluindo as criadas no Elementor. Se você não usa o plugin, dá para colar o Pixel direto no Elementor via Custom Code.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse <code>seusite.com/wp-admin</code> e abra a página feita no Elementor.</li>
+          <li>Clique em <strong>Editar com Elementor</strong>.</li>
+          <li>No editor, abra o menu inferior esquerdo (ícone de hambúrguer) e vá em <strong>Configurações do Site &gt; Custom Code</strong>.</li>
+          <li>Crie um novo <strong>Custom Code</strong>, posição <strong>&lt;body&gt; Start</strong>.</li>
+          <li>Cole o snippet do Pixel (base + ViewContent).</li>
+          <li>Salve e publique.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Custom Code · Elementor</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custom Code no Elementor para colar o snippet do Pixel">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+            <rect fill="var(--paper-warm)" x="20" y="20" width="170" height="220" rx="10 0 0 10"/>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em" x="36" y="48">ELEMENTOR</text>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="36" y="76">Layout</text>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="11" x="36" y="96">Estilo</text>
+            <rect fill="var(--paper-deep)" x="28" y="108" width="154" height="28" rx="4"/>
+            <text fill="var(--terra-deep)" font-family="Newsreader, Georgia, serif" font-size="11" font-weight="600" x="36" y="127">Avançado</text>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-size="11" x="50" y="148">Custom Code</text>
+            <circle fill="var(--terra)" cx="44" cy="144" r="3"/>
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-size="11" x="50" y="168">CSS Personalizado</text>
+
+            <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="210" y="50">Custom Code · Body Start</text>
+            <line stroke="var(--rule-soft)" stroke-width="1" x1="210" y1="64" x2="560" y2="64"/>
+
+            <rect fill="var(--ink)" x="210" y="80" width="340" height="140" rx="4"/>
+            <text fill="var(--olive-light)" font-family="JetBrains Mono, monospace" font-size="10" x="220" y="100">&lt;script&gt;</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="220" y="118">  fbq('init', '1234567890123456');</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="220" y="134">  fbq('track', 'PageView');</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="220" y="150">  fbq('track', 'ViewContent');</text>
+            <text fill="var(--olive-light)" font-family="JetBrains Mono, monospace" font-size="10" x="220" y="170">&lt;/script&gt;</text>
+
+            <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="11" x="210" y="232">O Elementor cola o snippet no &lt;body&gt; de toda página renderizada com a configuração.</text>
+          </svg>
+          <p class="diagrama-caption">Se você já usa o plugin PixelYourSite no WordPress, pule este card. O plugin já cobre as páginas do Elementor.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          Publique a página, abra em aba anônima e confira no Pixel Helper. O <code>PageView</code> e o <code>ViewContent</code> devem aparecer assim que a página carrega.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://elementor.com/help" class="plataforma-doc" target="_blank">Doc oficial Elementor →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(6)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- LOVABLE -->
+      <div class="plataforma" id="lovable" data-plataforma="7">
+        <div class="plataforma-header">
+          <span class="plataforma-num">07</span>
+          <h3 class="plataforma-title">Lovable (criador de página por IA)</h3>
+        </div>
+        <p class="plataforma-meta"><span><strong>Onde:</strong> lovable.dev</span><span><strong>Tempo:</strong> 5 min</span><span><strong>Para:</strong> página de vendas</span></p>
+
+        <div class="plataforma-why">
+          <strong>Por que instalar aqui</strong>
+          O Lovable é um construtor de páginas por IA que gera o HTML do site para você. Quem publica via skill <code>/pagina-lovable</code> do curso (ou direto pelo Lovable) precisa colar o Pixel no projeto para o algoritmo do Meta receber os eventos de visita.
+        </div>
+
+        <ol class="plataforma-steps">
+          <li>Acesse <code>lovable.dev</code> e abra o projeto da sua página.</li>
+          <li>Peça ao Lovable: <em>"adicione o Meta Pixel no &lt;head&gt; com o ID 1234567890123456 e dispare PageView e ViewContent"</em>.</li>
+          <li>O Lovable vai inserir o snippet do Pixel no <code>index.html</code> ou no componente raiz do projeto.</li>
+          <li>Confira o resultado na pré-visualização.</li>
+          <li>Clique em <strong>Publish</strong> para republicar a página com o Pixel ativo.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Inserção via prompt · Lovable</span>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lovable recebendo prompt para inserir o Pixel">
+            <rect fill="var(--paper)" stroke="var(--rule-soft)" stroke-width="1" x="20" y="20" width="560" height="220" rx="10"/>
+
+            <rect fill="var(--paper-warm)" x="20" y="20" width="260" height="220" rx="10 0 0 10"/>
+            <text fill="var(--ink-mute)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em" x="36" y="48">CHAT COM A IA</text>
+
+            <rect fill="white" stroke="var(--rule-soft)" stroke-width="1" x="36" y="64" width="218" height="60" rx="8"/>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="10" x="46" y="82">Adicione o Meta Pixel no</text>
+            <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="10" x="46" y="96">&lt;head&gt; com o ID</text>
+            <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" x="46" y="112">1234567890123456</text>
+
+            <rect fill="var(--olive)" x="36" y="138" width="218" height="80" rx="8"/>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em" x="46" y="158">RESPOSTA DA IA</text>
+            <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="10" x="46" y="178">Adicionei o snippet do Pixel</text>
+            <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="10" x="46" y="192">com PageView e ViewContent</text>
+            <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="10" x="46" y="206">no index.html. Pré-visualize.</text>
+
+            <rect fill="var(--ink)" x="300" y="56" width="260" height="166" rx="6"/>
+            <text fill="var(--olive-light)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="76">// index.html</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="92">&lt;head&gt;</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="108">  &lt;script&gt;</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="124">    fbq('init', '12345...');</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="140">    fbq('track', 'PageView');</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="156">    fbq('track', 'ViewContent');</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="172">  &lt;/script&gt;</text>
+            <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="188">&lt;/head&gt;</text>
+            <text fill="var(--gold)" font-family="JetBrains Mono, monospace" font-size="9" x="312" y="208">// arquivo atualizado pela IA</text>
+          </svg>
+          <p class="diagrama-caption">No Lovable, você instrui a IA por prompt e ela escreve o snippet no arquivo certo. Você só revisa e publica.</p>
+        </div>
+
+        <div class="plataforma-check">
+          <strong>Como saber se funcionou</strong>
+          Republique o projeto e abra a URL pública em aba anônima. O Pixel Helper deve mostrar <code>PageView</code> e <code>ViewContent</code> disparando.
+        </div>
+
+        <div class="plataforma-footer">
+          <a href="https://docs.lovable.dev" class="plataforma-doc" target="_blank">Doc oficial Lovable →</a>
+          <button class="btn-concluido" onclick="toggleConcluido(7)">Marcar como concluído</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NOTA: HTML DIRETO -->
+    <div class="info" style="margin-top: 3rem;">
+      <span class="info-label">Se você cria HTML direto</span>
+      <p><strong>Vale para quem usa Claude Code, Vercel, GitHub Pages, Webflow, Carrd, Wix ou qualquer construtor que dê acesso ao HTML bruto.</strong> O caminho é o mesmo em todos: cole o snippet do Pixel dentro da tag <code>&lt;head&gt;</code> do HTML. O Meta gera o snippet completo no Events Manager &gt; Pixel &gt; Configurar manualmente. Substitua o ID pelo seu Pixel ID.</p>
+      <pre style="background: var(--ink); color: var(--paper); padding: 1.25rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.5; overflow-x: auto; margin: 1rem 0;">&lt;!-- Meta Pixel Code --&gt;
+&lt;script&gt;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '<strong>SEU_PIXEL_ID</strong>');
+  fbq('track', 'PageView');
+&lt;/script&gt;
+&lt;!-- End Meta Pixel Code --&gt;</pre>
+      <p>Cole este snippet entre as tags <code>&lt;head&gt;</code> e <code>&lt;/head&gt;</code> do seu HTML, substituindo <code>SEU_PIXEL_ID</code> pelo seu Pixel ID de 15 a 16 dígitos. Para disparar <code>ViewContent</code> também, adicione <code>fbq('track', 'ViewContent');</code> logo após o <code>PageView</code>.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEÇÃO 2. VALIDAÇÃO FINAL -->
+<section id="validacao">
+  <div class="wrap">
+    <span class="section-num">Seção 02 · Conferir</span>
+    <h2>Validação final</h2>
+
+    <p>Depois de instalar o Pixel, você precisa <strong>confirmar que está disparando de verdade</strong>. Sem essa confirmação, você não sabe se a campanha vai funcionar.</p>
+
+    <h3>Método 1. Pixel Helper (mais rápido)</h3>
+
+    <ol>
+      <li>Instale a extensão <strong>Meta Pixel Helper</strong> no Chrome. <a href="https://chromewebstore.google.com/detail/meta-pixel-helper/fdgfkebogiimcoedlicjlajpkdmockpc" target="_blank">Baixar na Chrome Web Store →</a> (gratuita, 1 minuto).</li>
+      <li>Abra a página onde o Pixel está instalado.</li>
+      <li>Clique no ícone da extensão. Ele mostra todos os eventos disparando ali em tempo real.</li>
+      <li>Se aparecer verde com <code>PageView</code>, o Pixel-base está OK.</li>
+    </ol>
+
+    <h3>Método 2. Events Manager &gt; Testar Eventos (mais completo)</h3>
+
+    <ol>
+      <li>Em <code>eventsmanager.facebook.com</code>, abra o Pixel.</li>
+      <li>Na aba <strong>Testar Eventos</strong>, cole a URL do seu site.</li>
+      <li>Abra a URL em outra aba e navegue: home, página de vendas, checkout, finalize uma compra teste.</li>
+      <li>Volte ao Events Manager. Os eventos aparecem em tempo real, com payload completo.</li>
+    </ol>
+
+    <h3>Checklist final de validação</h3>
+
+    <table>
+      <thead>
+        <tr><th>Página</th><th>Evento esperado</th><th>Como testar</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Página de vendas</td>
+          <td><code>PageView</code></td>
+          <td>Abrir a página, conferir Pixel Helper</td>
+        </tr>
+        <tr>
+          <td>Checkout</td>
+          <td><code>InitiateCheckout</code></td>
+          <td>Clicar em "Comprar", chegar no checkout, conferir Pixel Helper</td>
+        </tr>
+        <tr>
+          <td>Página de obrigado</td>
+          <td><code>Purchase</code></td>
+          <td>Pagar (PIX teste e cancelar), conferir página de obrigado</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3 problemas mais comuns e como resolver</h3>
+
+    <ol>
+      <li><strong>PageView dispara, mas Purchase não.</strong> Causa quase sempre é que o evento Purchase está configurado na plataforma errada ou desligado por padrão. Volte na sua plataforma, confirme que o evento Purchase está marcado e ativo.</li>
+      <li><strong>Pixel Helper mostra ícone amarelo.</strong> Significa que tem evento duplicado disparando (dois pixels instalados, ou tag duplicada). Confira se você não instalou o Pixel em duas plataformas que cobrem a mesma página.</li>
+      <li><strong>Events Manager não mostra eventos por mais de 30 minutos.</strong> Possível bloqueio por extensão do navegador (AdBlock, Privacy Badger) ou Pixel ID errado. Teste numa aba anônima sem extensões.</li>
+    </ol>
+
+    <blockquote>
+      O Pixel só fica "estável" depois de receber pelo menos 50 a 100 eventos. Antes disso, o algoritmo ainda está aprendendo o padrão. Não tira conclusões nas primeiras 24 horas.
+    </blockquote>
+
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section>
+  <div class="wrap">
+    <span class="section-num">Próximo passo</span>
+    <h2>Pixel rodando? Sua campanha agradece</h2>
+
+    <p>Quando o Pixel está disparando os 3 eventos (<code>PageView</code>, <code>InitiateCheckout</code>, <code>Purchase</code>) e o Events Manager confirma, sua campanha tem todos os sinais que precisa para otimizar.</p>
+
+    <p>Agora você pode voltar para a <strong>Aula 3</strong> do curso e rodar <code>/trafego-criar-campanha</code> sem medo. A skill vai detectar o Pixel ativo, validar o evento Purchase com dados recentes e seguir sem travar.</p>
+
+    <blockquote>
+      Se uma das 4 plataformas atualizar o layout depois e algum passo daqui ficar desatualizado, abra a doc oficial da plataforma (link no rodapé de cada card) e siga o caminho equivalente. O conceito (Pixel ID + lista de eventos) sempre é o mesmo.
+    </blockquote>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="wrap">
+    <p>Bônus 3 · Tutorial de Instalação de Pixel</p>
+    <p class="footer-meta">Curso Tráfego com IA · Esta página funciona offline</p>
+  </div>
+</div>
+
+<script>
+const TOTAL = 7;
+
+function loadConcluidos() {
+  try {
+    const raw = localStorage.getItem('trafego-com-ia-bonus1');
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveConcluidos(set) {
+  localStorage.setItem('trafego-com-ia-bonus1', JSON.stringify([...set]));
+}
+
+function loadPixelId() {
+  return localStorage.getItem('trafego-com-ia-pixel-id') || '';
+}
+
+function savePixelId(value) {
+  localStorage.setItem('trafego-com-ia-pixel-id', value);
+}
+
+function atualizarProgresso(set) {
+  const atual = set.size;
+  const pct = (atual / TOTAL) * 100;
+  document.getElementById('progresso-fill').style.width = pct + '%';
+  document.getElementById('progresso-atual').textContent = atual;
+}
+
+function toggleConcluido(num) {
+  const set = loadConcluidos();
+  const card = document.querySelector('.plataforma[data-plataforma="' + num + '"]');
+  if (!card) return;
+  if (set.has(num)) {
+    set.delete(num);
+    card.classList.remove('concluido');
+    card.querySelector('.btn-concluido').textContent = 'Marcar como concluído';
+  } else {
+    set.add(num);
+    card.classList.add('concluido');
+    card.querySelector('.btn-concluido').textContent = 'Concluído';
+  }
+  saveConcluidos(set);
+  atualizarProgresso(set);
+}
+
+function copiarPixelId() {
+  const id = loadPixelId();
+  if (!id) return;
+  navigator.clipboard.writeText(id).then(() => {
+    const btn = document.querySelector('.btn-copy-mini');
+    const original = btn.textContent;
+    btn.textContent = 'Copiado';
+    btn.classList.add('copiado');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copiado');
+    }, 2000);
+  });
+}
+
+function setupPixelIdEdit() {
+  const el = document.getElementById('pixel-id-text');
+  const saved = loadPixelId();
+  if (saved) el.textContent = saved;
+
+  el.setAttribute('contenteditable', 'true');
+  el.style.cursor = 'text';
+  el.style.outline = 'none';
+  el.style.minWidth = '200px';
+
+  el.addEventListener('focus', () => {
+    if (el.textContent.startsWith('Cole seu')) el.textContent = '';
+  });
+
+  el.addEventListener('blur', () => {
+    const value = el.textContent.trim();
+    if (!value) {
+      el.textContent = 'Cole seu Pixel ID aqui (15 a 16 dígitos)';
+    } else {
+      savePixelId(value);
+    }
+  });
+
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      el.blur();
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const set = loadConcluidos();
+  set.forEach(num => {
+    const card = document.querySelector('.plataforma[data-plataforma="' + num + '"]');
+    if (card) {
+      card.classList.add('concluido');
+      card.querySelector('.btn-concluido').textContent = 'Concluído';
+    }
+  });
+  atualizarProgresso(set);
+  setupPixelIdEdit();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Prompts · Tráfego com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF7F2;
+  --paper-warm: #F4EFE5;
+  --paper-deep: #EBE3D2;
+  --ink: #1C1B1A;
+  --ink-soft: #3A3833;
+  --ink-mute: #6B6760;
+  --rule: #D9D0BD;
+  --rule-soft: #E8E2D5;
+  --olive: #3D5240;
+  --olive-deep: #2C3D2E;
+  --olive-light: #6B7F5C;
+  --terra: #C5704A;
+  --terra-deep: #A85A38;
+  --terra-light: #E8B89A;
+  --gold: #B8923F;
+  --shadow-sm: 0 1px 2px rgba(28,27,26,.06);
+  --shadow-md: 0 4px 16px rgba(28,27,26,.08);
+  --shadow-lg: 0 16px 48px rgba(28,27,26,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(28,27,26,.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display, h1, h2, h3, .num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+p { margin-bottom: 1.1rem; }
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; color: var(--ink-soft); }
+
+a {
+  color: var(--terra-deep);
+  text-decoration: none;
+  border-bottom: 1px solid var(--terra-light);
+  transition: all .2s ease;
+}
+a:hover { color: var(--olive); border-bottom-color: var(--olive); }
+
+code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: .85em;
+  background: var(--paper-warm);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-soft);
+  color: var(--olive-deep);
+}
+
+blockquote {
+  border-left: 3px solid var(--terra);
+  padding: 0.5rem 1.25rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--ink-soft);
+  background: rgba(197,112,74,0.04);
+  border-radius: 0 6px 6px 0;
+}
+
+ul, ol { margin: 1rem 0 1.25rem 0; padding-left: 1.5rem; }
+li { margin-bottom: .5rem; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 4rem 0;
+  position: relative;
+}
+
+section + section {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.section-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--terra);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* ============ HERO ============ */
+.hero {
+  padding: 6rem 0 4rem 0;
+  text-align: left;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--olive);
+}
+
+.hero h1 .accent {
+  font-style: italic;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.hero-tagline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 2rem;
+  max-width: 700px;
+}
+
+.hero-meta {
+  margin-top: 3rem;
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+}
+
+.hero-meta span strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--olive);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ============ INDICADOR DE PROGRESSO ============ */
+.progresso {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 0.75rem 0;
+  backdrop-filter: blur(8px);
+}
+
+.progresso-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.progresso-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.progresso-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progresso-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--olive), var(--olive-light));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.progresso-count {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.progresso-count span { color: var(--terra); }
+
+/* ============ TOC ============ */
+.toc {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  margin: 3rem 0;
+}
+
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.25rem;
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 2rem;
+}
+
+.toc li {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.toc-section {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--terra);
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.toc a {
+  color: var(--ink-soft);
+  border-bottom: none;
+}
+.toc a:hover { color: var(--olive); }
+
+.toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--terra);
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+/* ============ FLUXOGRAMA SEÇÃO 0 ============ */
+.info {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.info-label {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--paper);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.info svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.info-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* ============ BUSCA E FILTROS ============ */
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 2rem 0 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px rgba(197,112,74,0.1);
+}
+
+.tags-filter {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.tag-filter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: all 0.2s ease;
+}
+
+.tag-filter:hover {
+  background: var(--paper-deep);
+  border-color: var(--rule);
+}
+
+.tag-filter.active {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+/* ============ PROMPTS CARDS ============ */
+.prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.prompt {
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.prompt.usado {
+  background: rgba(61, 82, 64, 0.04);
+  border-color: var(--olive-light);
+}
+
+.prompt.hidden {
+  display: none;
+}
+
+.prompt-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-soft);
+  flex-wrap: wrap;
+}
+
+.prompt-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--terra);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.prompt.usado .prompt-num {
+  color: var(--olive);
+}
+
+.prompt-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.prompt-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.prompt-meta strong {
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.prompt-quando {
+  background: var(--paper-warm);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0.85rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--terra);
+  font-style: italic;
+}
+
+.prompt-quando strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.prompt-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.85rem 0;
+}
+
+.prompt-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.prompt-tag.tag-pixel { background: rgba(184,146,63,0.12); border-color: var(--gold); color: var(--gold); }
+.prompt-tag.tag-criativo { background: rgba(197,112,74,0.12); border-color: var(--terra); color: var(--terra-deep); }
+.prompt-tag.tag-publico { background: rgba(61,82,64,0.1); border-color: var(--olive); color: var(--olive); }
+.prompt-tag.tag-orcamento { background: rgba(168,90,56,0.12); border-color: var(--terra-deep); color: var(--terra-deep); }
+.prompt-tag.tag-escala { background: rgba(44,61,46,0.1); border-color: var(--olive-deep); color: var(--olive-deep); }
+.prompt-tag.tag-diagnostico { background: var(--paper-deep); border-color: var(--rule); color: var(--ink); }
+
+.prompt-box {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  padding: 1.25rem 1.5rem 1.25rem 1.5rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.prompt-box::-webkit-scrollbar {
+  width: 6px;
+}
+.prompt-box::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+.prompt-box::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+
+.btn-copiar {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--terra);
+  color: var(--paper);
+  border: 1px solid var(--terra);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-copiar:hover {
+  background: var(--terra-deep);
+  border-color: var(--terra-deep);
+}
+
+.btn-copiar.copiado {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+
+.btn-copiar.copiado::before {
+  content: "✓ ";
+}
+
+.prompt-esperar {
+  background: rgba(61, 82, 64, 0.04);
+  border: 1px solid rgba(61, 82, 64, 0.12);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--olive-deep);
+}
+
+.prompt-esperar strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.prompt-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-usado {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--paper-warm);
+  color: var(--olive-deep);
+  border: 1px solid var(--olive-light);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-usado:hover {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.prompt.usado .btn-usado {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.prompt.usado .btn-usado::before {
+  content: "✓ ";
+}
+
+/* ============ DIVISOR DE BLOCO ============ */
+.bloco-divisor {
+  margin: 4rem 0 2rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.bloco-divisor::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule-soft);
+}
+
+.bloco-divisor span {
+  background: var(--paper);
+  padding: 0 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 600;
+  position: relative;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--paper-warm);
+  border-top: 1px solid var(--rule);
+  padding: 3rem 0;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.footer-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 1rem;
+}
+
+@media print {
+  .progresso, .search-bar, .tags-filter, .btn-copiar, .btn-usado, .prompt-footer { display: none; }
+  body { background: white; }
+  .prompt { break-inside: avoid; box-shadow: none; }
+  .prompt-box { background: var(--paper-warm); color: var(--ink); border: 1px solid var(--rule); max-height: none; overflow: visible; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 2rem 0; }
+  section { padding: 2.5rem 0; }
+  .prompt { padding: 1.25rem 1.25rem; }
+  .prompt-header { flex-direction: column; gap: 0.5rem; }
+  .prompt-num { font-size: 1.6rem; }
+  .toc ol { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- INDICADOR DE PROGRESSO -->
+<div class="progresso">
+  <div class="progresso-wrap">
+    <span class="progresso-label">Prompts experimentados</span>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="progresso-fill" style="width: 0%"></div>
+    </div>
+    <span class="progresso-count"><span id="progresso-atual">0</span>/20</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Bônus 4 · Tráfego com IA</p>
+    <h1>Catálogo de <span class="accent">Prompts</span></h1>
+    <p class="hero-tagline">20 prompts proprietários de análise e execução para você operar sua conta Meta Ads sem abrir o Gerenciador.</p>
+    <div class="hero-meta">
+      <span><strong>20</strong>prompts prontos</span>
+      <span><strong>2</strong>fases da campanha</span>
+      <span><strong>1</strong>clique para copiar</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section style="padding-top: 1rem;">
+  <div class="wrap">
+    <div class="toc">
+      <p class="toc-title">Sumário</p>
+      <ol>
+        <li class="toc-section">Como usar este catálogo</li>
+        <li></li>
+        <li class="toc-section">Primeira semana (10)</li>
+        <li class="toc-section">Operação contínua (10)</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 0. COMO USAR -->
+<section id="como-usar">
+  <div class="wrap">
+    <span class="section-num">Seção 00 · Antes de copiar</span>
+    <h2>Como usar este catálogo</h2>
+
+    <p>Os 20 prompts deste catálogo cobrem o ciclo inteiro de uma campanha no Meta Ads. Cada prompt cobre <strong>análise</strong> (ler o dado) e <strong>execução</strong> (a ação correspondente). Você não precisa decidir entre "diagnosticar primeiro, agir depois". O prompt entrega o caminho completo.</p>
+
+    <h3>O fluxo</h3>
+
+    <ol>
+      <li>Identifique em qual fase sua campanha está (Primeira semana ou Operação contínua).</li>
+      <li>Encontre o prompt certo no bloco (use a barra de busca ou as tags para filtrar).</li>
+      <li>Clique em <strong>Copiar</strong> e cole no Claude Desktop com a pasta "Tráfego com IA" como diretório de trabalho.</li>
+      <li>Aprove cada operação no gate de confirmação 🛡️ que o Claude apresenta.</li>
+      <li>Marque o prompt como "usado" para acompanhar progresso.</li>
+    </ol>
+
+    <div class="info">
+      <span class="info-label">Fluxo de decisão</span>
+      <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxograma para escolher o prompt certo">
+        <rect fill="var(--paper-warm)" stroke="var(--rule-soft)" stroke-width="1" x="280" y="20" width="160" height="50" rx="25"/>
+        <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="312" y="52">Onde você está?</text>
+
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 360 75 L 360 105"/>
+
+        <rect fill="var(--paper)" stroke="var(--rule)" stroke-width="1" x="240" y="110" width="240" height="40" rx="6"/>
+        <text fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="11" x="262" y="135">CAMPANHA RODANDO HÁ QUANTOS DIAS?</text>
+
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 250 160 L 130 200"/>
+        <path fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" d="M 470 160 L 590 200"/>
+
+        <rect fill="var(--terra-light)" stroke="var(--terra)" stroke-width="1.5" x="40" y="200" width="180" height="80" rx="10"/>
+        <text fill="var(--ink)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="80" y="226">0 a 7 dias</text>
+        <text fill="var(--terra-deep)" font-family="JetBrains Mono, monospace" font-size="10" x="56" y="250">PRIMEIRA SEMANA</text>
+        <text fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-size="12" x="56" y="268">10 prompts disponíveis</text>
+
+        <rect fill="var(--olive-light)" stroke="var(--olive)" stroke-width="1.5" x="500" y="200" width="180" height="80" rx="10"/>
+        <text fill="var(--paper)" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" x="530" y="226">8 dias ou mais</text>
+        <text fill="var(--paper)" font-family="JetBrains Mono, monospace" font-size="10" x="514" y="250">OPERAÇÃO CONTÍNUA</text>
+        <text fill="var(--paper)" font-family="Newsreader, Georgia, serif" font-size="12" x="514" y="268">10 prompts disponíveis</text>
+
+        <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12" x="60" y="305">Setup inicial, criar assets, validar pixel</text>
+        <text fill="var(--ink-mute)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12" x="510" y="305">Diagnóstico, escala, decisões maduras</text>
+      </svg>
+      <p class="info-caption">A divisão é pelo estado da campanha, não pelo nível do aluno.</p>
+    </div>
+
+    <h3>Estrutura de cada card</h3>
+
+    <ul>
+      <li><strong>Número e nome</strong> do prompt</li>
+      <li><strong>Quando usar</strong> em uma frase</li>
+      <li><strong>Tags clicáveis</strong> (pixel, criativo, público, orçamento, escala, diagnóstico)</li>
+      <li><strong>Caixa com o prompt completo</strong> em monospace</li>
+      <li><strong>Botão Copiar</strong> que copia para a área de transferência em 1 clique</li>
+      <li><strong>O que esperar como resposta</strong> em uma frase</li>
+      <li><strong>Botão "Marcar como usado"</strong> para acompanhar quais já experimentou</li>
+    </ul>
+
+    <h3>Buscar e filtrar</h3>
+
+    <p>Use a barra de busca no início de cada bloco para encontrar pelo nome. As tags clicáveis filtram por categoria (clique em uma tag para mostrar só os prompts daquela categoria; clique de novo para limpar).</p>
+
+    <blockquote>
+      Os placeholders <code>[conta de anúncios]</code> e <code>[termo de pesquisa]</code> aparecem em vários prompts. Substitua pelo nome da sua conta no Business Manager e pelo padrão de nomenclatura que você usa antes de colar no Claude.
+    </blockquote>
+
+  </div>
+</section>
+
+<!-- ============ BLOCO 1: PRIMEIRA SEMANA ============ -->
+<section id="primeira-semana">
+  <div class="wrap">
+    <span class="section-num">Bloco 01 · 10 prompts</span>
+    <h2>Primeira semana</h2>
+
+    <p>Use estes prompts logo depois de subir a campanha, durante os primeiros 7 dias. O foco está em <strong>setup inicial</strong>, <strong>validação do pixel</strong>, <strong>criação de assets</strong> e <strong>primeiros diagnósticos</strong>. Os dados ainda estão se acumulando, então as decisões aqui são mais conservadoras.</p>
+
+    <div class="search-bar">
+      <input type="text" id="busca-1" class="search-input" placeholder="Buscar prompt nesta seção..." />
+    </div>
+
+    <div class="tags-filter" data-block="1">
+      <button class="tag-filter" data-tag="pixel">Pixel</button>
+      <button class="tag-filter" data-tag="criativo">Criativo</button>
+      <button class="tag-filter" data-tag="publico">Público</button>
+      <button class="tag-filter" data-tag="diagnostico">Diagnóstico</button>
+      <button class="tag-filter" data-tag="setup">Setup</button>
+    </div>
+
+    <div class="prompts" id="prompts-1">
+
+      <!-- PROMPT 1 -->
+      <div class="prompt" data-id="1" data-tags="setup">
+        <div class="prompt-header">
+          <span class="prompt-num">01</span>
+          <h3 class="prompt-title">Filtro de campanhas por nomenclatura</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 5 segundos</span><span><strong>Categoria:</strong> Utilitário</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          No primeiro acesso ao Gerenciador, para enxergar só as campanhas com o seu padrão de nomenclatura e parar de se perder.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Setup</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e cria um filtro para visualizar apenas as campanhas que contêm o termo [termo de pesquisa] no nome (ex: VTSD-CV). Me devolve quantas campanhas o filtro retornou.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          O filtro aplicado no Gerenciador + número de campanhas que correspondem ao termo.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(1)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(1)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 2 -->
+      <div class="prompt" data-id="2" data-tags="criativo">
+        <div class="prompt-header">
+          <span class="prompt-num">02</span>
+          <h3 class="prompt-title">Teste de criativo em 3 grupos com Advantage+</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 2 minutos</span><span><strong>Categoria:</strong> Criativo</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Para validar quais criativos performam melhor entre os 30 mais recentes, dividindo aleatoriamente em 3 grupos com público amplo.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-criativo">Criativo</span>
+          <span class="prompt-tag tag-publico">Público amplo</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e pega os 30 criativos mais recentes que eu tenho subidos nos últimos 30 dias. Embaralha eles e divide em 3 grupos de 10, aleatoriamente. Me mostra os 3 grupos com o ID e o nome de cada criativo antes de continuar. Quando eu confirmar, cria 3 campanhas Advantage+ pausadas, todas otimizando para compra (etapa de conversão), com público amplo no Brasil inteiro, sem segmentação de idade, gênero ou interesse. Orçamento de R$ 100 por dia em cada campanha. Cada campanha leva um dos 3 grupos de 10 criativos. Nomeia elas como "[ADV+] Teste Criativo - Grupo 1", "Grupo 2" e "Grupo 3". No final me manda o link das três no Gerenciador e não ativa nada sem eu mandar. A campanha terá somente um conjunto.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          3 campanhas Advantage+ pausadas com 10 criativos cada + lista de qual criativo foi para qual grupo.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(2)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(2)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 3 -->
+      <div class="prompt" data-id="3" data-tags="pixel publico">
+        <div class="prompt-header">
+          <span class="prompt-num">03</span>
+          <h3 class="prompt-title">Criar 3 públicos personalizados de 180 dias</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Público</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Para criar a base de públicos personalizados (Custom Audiences) que vão alimentar campanhas de remarketing e lookalikes depois.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-publico">Público</span>
+          <span class="prompt-tag tag-pixel">Pixel</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e olha o pixel que está conectado nela. Me mostra qual pixel é e se está recebendo eventos (mas não me mande a quantidade) de PageView, Leads, InitiateCheckout e Purchase. Quando eu confirmar, cria 3 públicos personalizados com período de associação de 180 dias. Depois me manda uma tabela com o ID, nome e tamanho estimado de cada um, e não usa eles em nenhuma campanha, só cria.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Confirmação de status do pixel + tabela com 3 audiences criadas (ID, nome, tamanho estimado).
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(3)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(3)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 4 -->
+      <div class="prompt" data-id="4" data-tags="pixel">
+        <div class="prompt-header">
+          <span class="prompt-num">04</span>
+          <h3 class="prompt-title">Criar 1 conversão personalizada de 180 dias</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Pixel</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando você precisa de uma conversão personalizada além do Purchase padrão (ex: comprador VIP, ticket alto, etc.) para otimizar campanhas específicas.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-pixel">Pixel</span>
+          <span class="prompt-tag tag-diagnostico">Setup</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e olha o pixel que está conectado nela. Me mostra qual pixel é e se está recebendo eventos de purchase (mas não me mande a quantidade). Quando eu confirmar, cria 1 conversão personalizada com período de associação de 180 dias. Depois me manda uma tabela com o ID, nome e tamanho estimado, e não usa ela em nenhuma campanha, só cria.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Status do pixel + ID e nome da conversão personalizada criada.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(4)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(4)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 5 -->
+      <div class="prompt" data-id="5" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">05</span>
+          <h3 class="prompt-title">Análise de canibalização entre campanhas</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando você tem múltiplas campanhas rodando e suspeita que estão competindo pelo mesmo público (gastando duplo, encarecendo o leilão entre si).
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-publico">Público</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e identifica se eu tenho campanhas ou conjuntos disputando o mesmo público. Para isso, faz o seguinte:
+
+1. Lista todas as campanhas e conjuntos ativos com os públicos configurados (idade, gênero, localização, interesses, lookalikes, custom audiences).
+2. Compara dois a dois e identifica sobreposição clara (mesma faixa etária + mesmo gênero + mesma localização + mesmo conjunto de interesses ou de lookalikes).
+3. Verifica se esses pares estão gastando ao mesmo tempo e mirando os mesmos usuários.
+
+Me devolve só os pares com sobreposição estimada acima de 60%:
+
+| Par | Público em comum | Gasto combinado por dia | CPA do par |
+
+Para cada par, sugere uma ação:
+- Consolidar (pausar o pior e manter o melhor com orçamento somado)
+- Diferenciar (ajustar o público de um deles para parar de competir)
+- Manter (excepcionalmente, se for teste deliberado de criativo com mesmo público)
+
+Não muda nada. Espera minha decisão para cada par.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Tabela com pares de campanhas competindo + recomendação de ação para cada par.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(5)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(5)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 6 -->
+      <div class="prompt" data-id="6" data-tags="publico">
+        <div class="prompt-header">
+          <span class="prompt-num">06</span>
+          <h3 class="prompt-title">Sugestão de novas audiences para testar</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Público</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando você quer escalar e precisa de novos públicos para testar, baseados no que já está dando resultado nos últimos 30 dias.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-publico">Público</span>
+          <span class="prompt-tag tag-escala">Escala</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e identifica quais audiences me trouxeram as melhores compras nos últimos 30 dias (CPA mais baixo, ROAS mais alto, volume relevante).
+
+Com base nisso, me propõe 5 audiences novas para testar:
+
+1. Lookalike 1% baseado no público de Compradores 90d
+2. Lookalike 3% baseado no mesmo (mais amplo)
+3. Lookalike 1% de InitiateCheckout 60d (alta intenção)
+4. Interesses adjacentes ao melhor conjunto de interesses atual
+5. Comportamentos alinhados ao perfil de compra atual
+
+Para cada uma, me devolve:
+- Nome sugerido (padrão "Teste LAL 1% Compradores 90d")
+- Tamanho estimado da audience
+- Justificativa em 1 linha
+
+Não cria nada. Só me devolve a lista. Quando eu aprovar uma a uma, aí você cria a audience e me pergunta se quero subir campanha de teste com ela.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Lista com 5 audiences sugeridas + tamanho estimado + justificativa de cada uma.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(6)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(6)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 7 -->
+      <div class="prompt" data-id="7" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">07</span>
+          <h3 class="prompt-title">Verificação de saúde da conta</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 30 segundos</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Antes de subir qualquer campanha nova, para garantir que a conta está sem restrições, limites bloqueados ou anúncios reprovados.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-pixel">Setup</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me faz uma verificação completa de saúde. Cobre 6 dimensões:
+
+1. Status da conta: ativa, restrita, suspensa, em revisão
+2. Limites de gasto: limite diário e total da conta, quanto já foi consumido
+3. Forma de pagamento: ativa, vencendo, recusada
+4. Qualidade do anúncio: classificação geral (acima da média, mediana, abaixo)
+5. Score de relevância dos anúncios ativos: quantos têm score baixo
+6. Problemas pendentes: anúncios reprovados, contas em apelação, conteúdos sinalizados
+
+Me devolve em formato de checklist:
+✅ Status: Ativa
+✅ Limite de gasto: R$10.000/dia (R$2.300 consumidos hoje)
+⚠️ Forma de pagamento: cartão vence em 18 dias
+✅ Qualidade do anúncio: acima da média
+⚠️ 2 anúncios com score baixo (lista abaixo)
+❌ 1 anúncio reprovado (motivo: política X)
+
+Para cada item com ⚠️ ou ❌, me dá a ação concreta para resolver. Não muda nada na conta. Só relatório.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Checklist de 6 itens com status visual (✅ ⚠️ ❌) e ação concreta para cada problema.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(7)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(7)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 8 -->
+      <div class="prompt" data-id="8" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">08</span>
+          <h3 class="prompt-title">Snapshot da primeira semana de uma campanha</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 30 segundos</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          7 dias depois de subir uma campanha, para saber se ela está saudável e se pode seguir rodando ou precisa de ajuste.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-criativo">Criativo</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me faz um snapshot da primeira semana de uma campanha. Pede para eu escolher qual campanha analisar (mostra as 5 campanhas mais recentes).
+
+Para a campanha escolhida, me devolve:
+
+1. Gasto vs orçamento: quanto gastou nos primeiros 7 dias vs quanto deveria ter gastado (orçamento diário × 7)
+2. Alcance: quantas pessoas únicas viram o anúncio
+3. Eventos disparados: PageView, ViewContent, InitiateCheckout, Purchase (totais e CPA de cada)
+4. Criativos: quantos ativos, qual o melhor, qual o pior, se algum não recebeu impressões
+5. Saúde geral da primeira semana: OK / Atenção / Problema
+
+Critério da saúde:
+- OK: gastou pelo menos 80% do orçamento, teve pelo menos 1 compra, CPA dentro de 30% do esperado
+- Atenção: gasto baixo OU CPA fora do esperado OU 1 critério ruim
+- Problema: gasto muito baixo + sem compras + CPA disparado
+
+No final, recomenda: "manter rodando 7 dias para amadurecer", "pausar e revisar criativo", "pausar e revisar público", "pausar e revisar oferta".</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Snapshot com 5 dimensões da campanha + veredito de saúde + recomendação clara.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(8)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(8)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 9 -->
+      <div class="prompt" data-id="9" data-tags="pixel diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">09</span>
+          <h3 class="prompt-title">Verificação de matching do pixel e CAPI</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 30 segundos</span><span><strong>Categoria:</strong> Pixel</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          No início da campanha para confirmar que o pixel e o CAPI estão calibrados e os eventos estão chegando com qualidade.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-pixel">Pixel</span>
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me faz uma verificação do pixel e do CAPI (Conversions API). Cobre:
+
+1. Pixel conectado: confirma qual pixel está ativo na conta
+2. Eventos padrão funcionando: PageView, ViewContent, AddToCart, InitiateCheckout, Lead, Purchase. Para cada um, me mostra status, volume últimos 7d, último disparo
+3. EMQ (Event Match Quality) por evento padrão: nota de qualidade da Meta (0 a 10)
+4. Deduplicação browser vs server-side: se o CAPI está configurado, taxa de deduplicação
+5. Eventos críticos com problema: Purchase sem value/currency, eventos sem user_data, etc.
+
+Me devolve em tabela:
+
+| Evento | Status | Volume 7d | EMQ | Problema |
+
+No final, lista as 3 ações de maior impacto para subir o EMQ e baixar o CPA estimado por essas correções.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Tabela com 6 eventos padrão + EMQ + problemas + 3 ações prioritárias para destravar.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(9)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(9)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 10 -->
+      <div class="prompt" data-id="10" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">10</span>
+          <h3 class="prompt-title">Resumo automatizado do dia anterior</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 30 segundos</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Toda manhã, para começar o dia sabendo o que aconteceu ontem na conta inteira e o que precisa de atenção hoje.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-orcamento">Orçamento</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me faz um resumo do que aconteceu ontem. Formato:
+
+1. Visão geral do dia:
+   - Gasto total ontem vs gasto da média dos últimos 7d
+   - Compras ontem vs média
+   - CPA ontem vs média
+   - ROAS ontem vs média
+
+2. Top 3 campanhas vencedoras de ontem (menor CPA + volume relevante)
+
+3. Top 3 campanhas perdedoras de ontem (maior CPA + gasto significativo)
+
+4. 3 alertas para hoje:
+   - O que precisa de atenção agora (ex: "Campanha X com CPA 3x acima do normal, pausar ou diagnosticar")
+   - O que vale acompanhar (ex: "Campanha Y começou a ganhar tração ontem, monitorar")
+   - O que está saudável e pode escalar (ex: "Campanha Z com CPA estável há 7 dias, considere subir +15%")
+
+Bom para rodar toda manhã em 30 segundos. Não muda nada na conta.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Visão geral comparativa + top 3 vencedoras + top 3 perdedoras + 3 alertas priorizados para o dia.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(10)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(10)">Marcar como usado</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCO 2: OPERAÇÃO CONTÍNUA ============ -->
+<section id="operacao-continua">
+  <div class="wrap">
+    <span class="section-num">Bloco 02 · 10 prompts</span>
+    <h2>Operação contínua</h2>
+
+    <p>Use estes prompts a partir do 8º dia da campanha. O foco está em <strong>análise profunda</strong>, <strong>comparações temporais</strong>, <strong>decisões de pausa e escala</strong> e <strong>identificação de problemas maduros</strong>. Aqui você já tem dado suficiente para tomar decisões com mais peso.</p>
+
+    <div class="search-bar">
+      <input type="text" id="busca-2" class="search-input" placeholder="Buscar prompt nesta seção..." />
+    </div>
+
+    <div class="tags-filter" data-block="2">
+      <button class="tag-filter" data-tag="criativo">Criativo</button>
+      <button class="tag-filter" data-tag="publico">Público</button>
+      <button class="tag-filter" data-tag="orcamento">Orçamento</button>
+      <button class="tag-filter" data-tag="escala">Escala</button>
+      <button class="tag-filter" data-tag="diagnostico">Diagnóstico</button>
+    </div>
+
+    <div class="prompts" id="prompts-2">
+
+      <!-- PROMPT 11 -->
+      <div class="prompt" data-id="11" data-tags="orcamento">
+        <div class="prompt-header">
+          <span class="prompt-num">11</span>
+          <h3 class="prompt-title">Pausar campanhas com ROAS abaixo de 1 e gasto acima de R$ 2.500</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Orçamento</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Para cortar o que está sangrando a conta sem dó. Campanhas com ROAS abaixo de 1 e gasto significativo já provaram que não funcionam.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-orcamento">Orçamento</span>
+          <span class="prompt-tag tag-escala">Pausa</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e pausa agora todas as campanhas ativas que gastaram mais de R$ 2500 nos últimos 30 dias e estão com ROAS abaixo de 1. Antes de pausar, me mostra a lista do que vai pausar e espera eu confirmar. Depois que eu confirmar, pausa tudo de uma vez e me devolve quanto de gasto diário acabou de sair da conta, ou seja, quanto vou ter de economia ou posso realocar.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Lista das campanhas que serão pausadas + após aprovação: confirmação de pausa + economia diária liberada para realocar.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(11)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(11)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 12 -->
+      <div class="prompt" data-id="12" data-tags="orcamento escala">
+        <div class="prompt-header">
+          <span class="prompt-num">12</span>
+          <h3 class="prompt-title">Realocação de orçamento (+30% nas melhores, -30% nas piores)</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Orçamento</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando o gasto total da conta está OK e você quer redistribuir verba das piores para as melhores, sem aumentar o investimento total.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-orcamento">Orçamento</span>
+          <span class="prompt-tag tag-escala">Escala</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios], olha todas as campanhas ativas que rodaram pelo menos 14 dias e faz o seguinte: identifica as 3 campanhas com menor CPA de compra e as 3 com maior CPA. Me mostra a lista antes de continuar. Quando eu confirmar, aumenta em 30% o daily_budget das 3 melhores e diminui o budget em 30% das 3 piores, mantendo o gasto total da conta igual. Me devolve uma tabela com o budget antigo e o novo de cada uma e o link no Gerenciador.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Top 3 melhores e Top 3 piores listadas + após aprovação: tabela com budget antigo vs novo de cada uma.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(12)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(12)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 13 -->
+      <div class="prompt" data-id="13" data-tags="publico escala">
+        <div class="prompt-header">
+          <span class="prompt-num">13</span>
+          <h3 class="prompt-title">Teste de região (5 capitais com maior PIB vs resto do Brasil)</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 2 minutos</span><span><strong>Categoria:</strong> Público</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Para entender se vale concentrar verba nas grandes capitais ou se vale abrir para o resto do Brasil, sem brigarem entre si.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-publico">Público</span>
+          <span class="prompt-tag tag-escala">Escala</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e acha a campanha que está vendendo com o menor custo por compra nos últimos 30 dias. Me fala qual é antes de continuar. Quando eu confirmar, faz duas cópias dela, pausadas, com o mesmo orçamento e os mesmos anúncios e copy. Uma cópia roda só para as 5 capitais com maior PIB. A outra roda em todas as capitais do Brasil, menos essas 5, para não brigarem entre si. Depois me manda o link das duas no Gerenciador e não ativa nada sem eu mandar. Nomeia elas como "[Cidades] Teste Região". No final me manda o link no Gerenciador e não ativa nada sem eu mandar. A campanha terá somente um conjunto.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Identificação da melhor campanha atual + 2 cópias pausadas com segmentação geográfica diferente.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(13)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(13)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 14 -->
+      <div class="prompt" data-id="14" data-tags="publico">
+        <div class="prompt-header">
+          <span class="prompt-num">14</span>
+          <h3 class="prompt-title">Teste de público (4 cópias por gênero e idade)</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 2 minutos</span><span><strong>Categoria:</strong> Público</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando você quer saber qual segmento (mulher 25-44, mulher 45+, homem 25-44, homem 45+) responde melhor à sua oferta.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-publico">Público</span>
+          <span class="prompt-tag tag-criativo">A/B</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e acha a campanha que está vendendo com o menor custo por compra nos últimos 30 dias. Me fala qual é antes de continuar. Quando eu confirmar, faz quatro cópias dela, pausadas, com o mesmo orçamento e os mesmos anúncios, mudando só idade e gênero: uma para mulheres de 25 a 44 anos, uma para mulheres de 45 a 65+, uma para homens de 25 a 44 anos e uma para homens de 45 a 65+. Depois me manda o link das quatro no Gerenciador e não ativa nada sem eu mandar. Coloque o orçamento de 100 reais em cada. Nomeia elas como "[Genero-idade] Teste Publico". No final me manda o link no Gerenciador e não ativa nada sem eu mandar. A campanha terá somente um conjunto.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          4 cópias da melhor campanha, pausadas, segmentadas por gênero/idade, com R$ 100/dia cada.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(14)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(14)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 15 -->
+      <div class="prompt" data-id="15" data-tags="pixel diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">15</span>
+          <h3 class="prompt-title">Diagnóstico profundo do pixel, CAPI, EMQ e Custom Audiences</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 2 minutos</span><span><strong>Categoria:</strong> Pixel</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando o CPA subiu de repente e você suspeita que o pixel ou as audiences estão com problema (não a campanha em si).
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-pixel">Pixel</span>
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+        </div>
+
+        <div class="prompt-box">Faz um diagnóstico do meu pixel e CAPI: como tá o EMQ de cada evento padrão (PageView, ViewContent, InitiateCheckout, Purchase, Lead), se tem discrepância entre browser e server-side (match, deduplicação, latência), quais eventos críticos estão furados tipo Purchase sem value/currency ou CAPI Gateway offline, como tá a saúde dos meus Custom Audiences (tamanho, match, overlap, audiences sem refresh há 30+ dias), e no final me dá as 3 ações de maior impacto para baixar o CPA com estimativa de ganho.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          EMQ por evento + diagnóstico do CAPI + saúde das Custom Audiences + 3 ações com estimativa de ganho em CPA.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(15)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(15)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 16 -->
+      <div class="prompt" data-id="16" data-tags="orcamento escala diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">16</span>
+          <h3 class="prompt-title">Análise de CPA em 3 níveis com tendência 7/14/30</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Para ter uma visão completa da conta cruzando campanha, conjunto e anúncio com 3 janelas temporais, e saber o que ativar, pausar, escalar ou reduzir.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-orcamento">Orçamento</span>
+          <span class="prompt-tag tag-escala">Escala</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me faz uma análise de CPA em 3 níveis (campanha, conjunto de anúncios e anúncio individual) cruzando 3 janelas de tempo: últimos 7 dias, últimos 14 dias e últimos 30 dias.
+
+Para cada nível, me devolve uma tabela com nome, CPA 7d, CPA 14d, CPA 30d e a tendência (melhorando se 7d < 14d < 30d, piorando se 7d > 14d > 30d, estável se variação menor que 10%).
+
+No final, agrupa as recomendações por tipo:
+- Aumentar orçamento (+15% a +20%): o que tem CPA estável ou melhorando e ainda não foi escalado
+- Manter como está: CPA estável e já no teto da escala segura
+- Reduzir orçamento (-20%): CPA piorando mas dentro do limite
+- Pausar: CPA ruim em todas as 3 janelas e tendência piorando
+
+Não muda nada. Só me dá a recomendação por linha. Quando eu aprovar item por item, aí você executa.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          3 tabelas (campanha, conjunto, anúncio) com tendência por linha + recomendações agrupadas em 4 ações.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(16)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(16)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 17 -->
+      <div class="prompt" data-id="17" data-tags="criativo diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">17</span>
+          <h3 class="prompt-title">Diagnóstico de criativo cansado</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Criativo</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando você sente que algumas peças não estão entregando como antes e precisa saber quais pausar, rotacionar ou manter.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-criativo">Criativo</span>
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me lista todos os criativos ativos com pelo menos 7 dias rodando. Para cada um, calcula 3 sinais de fadiga:
+
+1. Frequência subindo (média dos últimos 7d > média da semana anterior)
+2. CTR caindo (CTR 7d < CTR 14d, queda > 15%)
+3. CPM subindo (CPM 7d > CPM 14d, alta > 15%)
+
+Me devolve em 3 grupos:
+- Pausar agora (3 sinais positivos): criativo já cansou, está desperdiçando verba
+- Rotacionar em 7 dias (2 sinais): criativo está dando sinais, prepara substituto
+- Manter (0 ou 1 sinal): criativo está saudável
+
+Mostra tabela com nome, ID, frequência atual, CTR 7d vs 14d, CPM 7d vs 14d e gasto últimos 7d. Antes de pausar qualquer um, espera minha confirmação. Quando eu confirmar, pausa só os que eu liberar.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          3 grupos de criativos (Pausar / Rotacionar / Manter) + tabela detalhada por criativo + execução condicional.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(17)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(17)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 18 -->
+      <div class="prompt" data-id="18" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">18</span>
+          <h3 class="prompt-title">Comparativo semana atual vs semana anterior</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Toda segunda-feira, para entender se a conta melhorou ou piorou em relação à semana anterior e por quê.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-orcamento">Orçamento</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e compara a semana atual (últimos 7 dias) vs a semana anterior (8 a 14 dias atrás).
+
+Me devolve uma tabela com as métricas: gasto, impressões, cliques no link (LPV), CTR, CPM, AddToCart, InitiateCheckout, Compras (Purchase), ROAS, CPA.
+
+Para cada linha, mostra: valor da semana atual, valor da semana anterior, variação absoluta e variação percentual. Pinta de verde o que melhorou e vermelho o que piorou.
+
+No final, escreve uma análise em 2 parágrafos:
+1. O que aconteceu nesta semana (resumo do comportamento da conta)
+2. Por que (sua leitura: tem mais compras mas o CPA subiu porque o CPM disparou; o ROAS melhorou porque o ticket médio aumentou; etc.)
+
+E 3 ações sugeridas para esta semana baseadas no que mudou.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Tabela de 10 métricas comparadas + análise narrativa em 2 parágrafos + 3 ações para a semana.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(18)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(18)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 19 -->
+      <div class="prompt" data-id="19" data-tags="diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">19</span>
+          <h3 class="prompt-title">Diagnóstico de funil completo (PV → VC → IC → Purchase)</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando o ROAS está baixo mas você não sabe se o problema é o anúncio, a página, a oferta ou o checkout.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-pixel">Pixel</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e me dá um diagnóstico do funil de conversão dos últimos 30 dias. Cobre as 4 etapas do funil de venda:
+
+1. PageView (entrada no site)
+2. ViewContent (visualização da página de venda)
+3. InitiateCheckout (clique para comprar)
+4. Purchase (compra concluída)
+
+Me devolve em formato de funil:
+PageView          X eventos       100%
+ViewContent       Y eventos       Z% (taxa de conversão da etapa anterior)
+InitiateCheckout  W eventos       Q%
+Purchase          V eventos       R%
+
+Compara cada taxa de conversão com benchmarks típicos do mercado de infoproduto:
+- PageView → ViewContent: esperado 30% a 50%
+- ViewContent → InitiateCheckout: esperado 5% a 15%
+- InitiateCheckout → Purchase: esperado 20% a 40%
+
+Identifica a etapa com maior gargalo (a que está mais abaixo do benchmark).
+
+Para o gargalo identificado, me dá 3 hipóteses de causa e 3 ações práticas:
+- Se o gargalo for PageView → VC: problema no anúncio (mensagem desalinhada) ou na página (carregamento lento, sem foco)
+- Se o gargalo for VC → IC: problema na oferta (não convence) ou no CTA
+- Se o gargalo for IC → Purchase: problema no checkout (fricção, gateway, valor inesperado)
+
+Não muda nada. Só me dá o diagnóstico e a recomendação.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Funil em 4 etapas com % de conversão + identificação do gargalo + 3 hipóteses e 3 ações para o gargalo.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(19)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(19)">Marcar como usado</button>
+        </div>
+      </div>
+
+      <!-- PROMPT 20 -->
+      <div class="prompt" data-id="20" data-tags="criativo diagnostico">
+        <div class="prompt-header">
+          <span class="prompt-num">20</span>
+          <h3 class="prompt-title">Diagnóstico de campanha que parou de vender</h3>
+        </div>
+        <p class="prompt-meta"><span><strong>Tempo:</strong> 1 minuto</span><span><strong>Categoria:</strong> Diagnóstico</span></p>
+
+        <div class="prompt-quando">
+          <strong>Quando usar</strong>
+          Quando uma campanha que vinha vendendo bem parou de gerar resultado e você precisa descobrir o que mudou nos últimos 7 dias.
+        </div>
+
+        <div class="prompt-tags">
+          <span class="prompt-tag tag-diagnostico">Diagnóstico</span>
+          <span class="prompt-tag tag-criativo">Criativo</span>
+        </div>
+
+        <div class="prompt-box">Entra na minha conta de Meta Ads [conta de anúncios] e diagnostica uma campanha que parou de vender. Me pergunta primeiro qual campanha analisar (mostra a lista das campanhas ativas que tiveram queda de compras nos últimos 7 dias comparado aos 7 dias anteriores).
+
+Para a campanha escolhida, faz uma análise comparativa dos últimos 14 dias dividida em 2 metades (dias 1-7 atrás vs dias 8-14 atrás):
+- Métricas do criativo: CTR, frequência, hook rate (vídeo), engajamento
+- Métricas do público: CPM, alcance, novos vs repetidos
+- Métricas do funil: taxas de conversão por etapa
+- Métricas externas: mudanças recentes (criativo novo, mudança de orçamento, troca de público)
+
+Identifica os 3 sinais mais fortes do que mudou. Para cada sinal, propõe uma hipótese e uma ação:
+- "Frequência subiu 80% → criativo cansou → rotacionar criativo"
+- "CPM disparou 45% → leilão ficou caro (sazonalidade, concorrência) → ajustar orçamento ou diversificar público"
+- "Taxa VC→IC caiu 30% → oferta perdeu apelo → revisar copy do anúncio ou da página"
+
+Não muda nada. Só me dá o relatório completo e as 3 ações priorizadas. Eu decido qual executar.</div>
+
+        <div class="prompt-esperar">
+          <strong>O que esperar</strong>
+          Comparativo de 2 metades temporais em 4 dimensões + 3 sinais identificados + 3 hipóteses e ações.
+        </div>
+
+        <div class="prompt-footer">
+          <button class="btn-copiar" onclick="copiarPrompt(20)">Copiar prompt</button>
+          <button class="btn-usado" onclick="toggleUsado(20)">Marcar como usado</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section>
+  <div class="wrap">
+    <span class="section-num">Bom uso</span>
+    <h2>Os 20 prompts são só o começo</h2>
+
+    <p>Este catálogo cresce com o curso. Quando uma decisão de tráfego repete na sua rotina, vira candidato a virar prompt aqui. Se você sentir falta de algum padrão, manda na comunidade do curso que entra na próxima versão.</p>
+
+    <p>Combinando os 2 blocos, você tem um ciclo completo: <strong>Primeira semana</strong> setupa, valida e diagnostica os primeiros passos; <strong>Operação contínua</strong> diagnostica em profundidade, decide pausa, escala e otimização. Tudo via conversa com o Claude, sem abrir o Gerenciador.</p>
+
+    <blockquote>
+      Marque cada prompt como "usado" depois de experimentar. O indicador no topo da página vai mostrando seu progresso pelo catálogo.
+    </blockquote>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="wrap">
+    <p>Bônus 4 · Catálogo de Prompts de Análise e Execução</p>
+    <p class="footer-meta">Curso Tráfego com IA · Esta página funciona offline</p>
+  </div>
+</div>
+
+<script>
+const TOTAL = 20;
+
+function loadUsados() {
+  try {
+    const raw = localStorage.getItem('trafego-com-ia-bonus2');
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveUsados(set) {
+  localStorage.setItem('trafego-com-ia-bonus2', JSON.stringify([...set]));
+}
+
+function atualizarProgresso(set) {
+  const atual = set.size;
+  const pct = (atual / TOTAL) * 100;
+  document.getElementById('progresso-fill').style.width = pct + '%';
+  document.getElementById('progresso-atual').textContent = atual;
+}
+
+function toggleUsado(id) {
+  const set = loadUsados();
+  const card = document.querySelector('.prompt[data-id="' + id + '"]');
+  if (!card) return;
+  if (set.has(id)) {
+    set.delete(id);
+    card.classList.remove('usado');
+    card.querySelector('.btn-usado').textContent = 'Marcar como usado';
+  } else {
+    set.add(id);
+    card.classList.add('usado');
+    card.querySelector('.btn-usado').textContent = 'Usado';
+  }
+  saveUsados(set);
+  atualizarProgresso(set);
+}
+
+function copiarPrompt(id) {
+  const card = document.querySelector('.prompt[data-id="' + id + '"]');
+  if (!card) return;
+  const text = card.querySelector('.prompt-box').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = card.querySelector('.btn-copiar');
+    const original = btn.textContent;
+    btn.textContent = 'Copiado';
+    btn.classList.add('copiado');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copiado');
+    }, 2000);
+  });
+}
+
+function filtrarBusca(blocoId, termo) {
+  const cards = document.querySelectorAll('#prompts-' + blocoId + ' .prompt');
+  const t = termo.toLowerCase().trim();
+  cards.forEach(card => {
+    if (!t) {
+      card.classList.remove('hidden');
+      return;
+    }
+    const titulo = card.querySelector('.prompt-title').textContent.toLowerCase();
+    const tags = card.dataset.tags.toLowerCase();
+    const matches = titulo.includes(t) || tags.includes(t);
+    card.classList.toggle('hidden', !matches);
+  });
+}
+
+function filtrarTag(blocoEl, tag) {
+  const blocoId = blocoEl.dataset.block;
+  const buttons = blocoEl.querySelectorAll('.tag-filter');
+  const cards = document.querySelectorAll('#prompts-' + blocoId + ' .prompt');
+
+  const isAlreadyActive = blocoEl.querySelector('.tag-filter.active[data-tag="' + tag + '"]') !== null;
+
+  buttons.forEach(b => b.classList.remove('active'));
+
+  if (isAlreadyActive) {
+    cards.forEach(card => card.classList.remove('hidden'));
+    return;
+  }
+
+  blocoEl.querySelector('.tag-filter[data-tag="' + tag + '"]').classList.add('active');
+  cards.forEach(card => {
+    const tags = card.dataset.tags.toLowerCase();
+    card.classList.toggle('hidden', !tags.includes(tag.toLowerCase()));
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const set = loadUsados();
+  set.forEach(id => {
+    const card = document.querySelector('.prompt[data-id="' + id + '"]');
+    if (card) {
+      card.classList.add('usado');
+      card.querySelector('.btn-usado').textContent = 'Usado';
+    }
+  });
+  atualizarProgresso(set);
+
+  document.getElementById('busca-1').addEventListener('input', e => filtrarBusca(1, e.target.value));
+  document.getElementById('busca-2').addEventListener('input', e => filtrarBusca(2, e.target.value));
+
+  document.querySelectorAll('.tags-filter').forEach(bloco => {
+    bloco.querySelectorAll('.tag-filter').forEach(btn => {
+      btn.addEventListener('click', () => filtrarTag(bloco, btn.dataset.tag));
+    });
+  });
+});
+</script>
+
+</body>
+</html>

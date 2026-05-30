@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup inicial do Meta · Tráfego com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF7F2;
+  --paper-warm: #F4EFE5;
+  --paper-deep: #EBE3D2;
+  --ink: #1C1B1A;
+  --ink-soft: #3A3833;
+  --ink-mute: #6B6760;
+  --rule: #D9D0BD;
+  --rule-soft: #E8E2D5;
+  --olive: #3D5240;
+  --olive-deep: #2C3D2E;
+  --olive-light: #6B7F5C;
+  --terra: #C5704A;
+  --terra-deep: #A85A38;
+  --terra-light: #E8B89A;
+  --gold: #B8923F;
+  --shadow-sm: 0 1px 2px rgba(28,27,26,.06);
+  --shadow-md: 0 4px 16px rgba(28,27,26,.08);
+  --shadow-lg: 0 16px 48px rgba(28,27,26,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(28,27,26,.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display, h1, h2, h3, .num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+
+h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--olive-deep);
+}
+
+p { margin-bottom: 1.1rem; }
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; color: var(--ink-soft); }
+
+a {
+  color: var(--terra-deep);
+  text-decoration: none;
+  border-bottom: 1px solid var(--terra-light);
+  transition: all .2s ease;
+}
+a:hover { color: var(--olive); border-bottom-color: var(--olive); }
+
+code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: .85em;
+  background: var(--paper-warm);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-soft);
+  color: var(--olive-deep);
+}
+
+blockquote {
+  border-left: 3px solid var(--terra);
+  padding: 0.5rem 1.25rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--ink-soft);
+  background: rgba(197,112,74,0.04);
+  border-radius: 0 6px 6px 0;
+}
+
+ul, ol { margin: 1rem 0 1.25rem 0; padding-left: 1.5rem; }
+li { margin-bottom: .5rem; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 4rem 0;
+  position: relative;
+}
+
+section + section {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.section-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--terra);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+.hero {
+  padding: 6rem 0 4rem 0;
+  text-align: left;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--olive);
+}
+
+.hero h1 .accent {
+  font-style: italic;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.hero-tagline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 2rem;
+  max-width: 700px;
+}
+
+.hero-meta {
+  margin-top: 3rem;
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+}
+
+.hero-meta span strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--olive);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.toc {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  margin: 3rem 0;
+}
+
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.25rem;
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.6rem 2rem;
+  counter-reset: toc;
+}
+
+.toc li {
+  counter-increment: toc;
+  margin: 0;
+  padding-left: 2rem;
+  position: relative;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--terra);
+  font-weight: 600;
+}
+
+.toc a {
+  color: var(--ink-soft);
+  border-bottom: none;
+  transition: color .2s ease;
+}
+
+.toc a:hover { color: var(--olive); }
+
+.info {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.info-label {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--paper);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 500;
+}
+
+.info svg { display: block; width: 100%; height: auto; }
+
+.info-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* ============ HIERARQUIA EM ÁRVORE ============ */
+.tree {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  background: var(--paper-warm);
+  padding: 1.5rem 1.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule-soft);
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.tree .tree-bm { color: var(--olive-deep); font-weight: 600; }
+.tree .tree-asset { color: var(--ink-soft); }
+.tree .tree-account { color: var(--terra-deep); font-weight: 600; }
+.tree .tree-campaign { color: var(--terra-deep); }
+.tree .tree-comment { color: var(--ink-mute); font-style: italic; }
+
+/* ============ TABELAS ============ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  background: var(--paper);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+th {
+  background: var(--paper-deep);
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink-soft);
+}
+
+tr:last-child td { border-bottom: none; }
+
+td.cell-bm { color: var(--olive-deep); font-weight: 600; }
+td.cell-account { color: var(--terra-deep); font-weight: 600; }
+td.cell-campaign { color: var(--terra); font-weight: 600; }
+td.cell-conjunto { color: var(--olive); font-weight: 600; }
+td.cell-anuncio { color: var(--gold); font-weight: 600; }
+
+/* ============ MODELOS DE CAMPANHA ============ */
+.modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.modelo-card {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.modelo-card h4 {
+  margin-top: 0;
+  color: var(--terra-deep);
+  font-size: 1.1rem;
+}
+
+.modelo-card pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  background: var(--paper);
+  padding: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--rule-soft);
+  margin: 0.75rem 0;
+  white-space: pre-wrap;
+}
+
+.modelo-card .quando {
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* ============ ETAPA CARDS ============ */
+.etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.etapa {
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.etapa.concluido {
+  background: rgba(61, 82, 64, 0.04);
+  border-color: var(--olive-light);
+}
+
+.etapa-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.etapa-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--terra);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.etapa.concluido .etapa-num {
+  color: var(--olive);
+}
+
+.etapa-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0;
+  flex: 1;
+}
+
+.etapa-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.etapa-meta span {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+.etapa-meta strong {
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.etapa-why {
+  background: var(--paper-warm);
+  padding: 0.85rem 1.1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--terra);
+}
+
+.etapa-why strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.etapa-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  counter-reset: steps;
+}
+
+.etapa-steps li {
+  counter-increment: steps;
+  position: relative;
+  padding: 0.6rem 0 0.6rem 2.5rem;
+  margin: 0;
+  border-bottom: 1px dashed var(--rule-soft);
+  font-size: 0.95rem;
+}
+
+.etapa-steps li:last-child { border-bottom: none; }
+
+.etapa-steps li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--terra);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagrama {
+  margin: 1.5rem 0;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-soft);
+  border-radius: 10px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.diagrama-label {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  background: var(--paper);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 600;
+}
+
+.diagrama svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.diagrama-caption {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* ============ COMPONENTES DOS SVGS ============ */
+.svg-bg { fill: var(--paper); stroke: var(--rule-soft); stroke-width: 1; }
+.svg-input { fill: white; stroke: var(--rule); stroke-width: 1; }
+.svg-input-active { fill: var(--paper); stroke: var(--terra); stroke-width: 1.5; }
+.svg-button { fill: var(--olive); }
+.svg-button-text { fill: var(--paper); font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+.svg-label { fill: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.svg-value { fill: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 13px; }
+.svg-title { fill: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 600; }
+.svg-meta { fill: var(--ink-mute); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; }
+.svg-accent { fill: var(--terra); }
+.svg-accent-bg { fill: rgba(197,112,74,0.12); }
+.svg-olive { fill: var(--olive); }
+.svg-arrow { fill: none; stroke: var(--terra); stroke-width: 2; stroke-linecap: round; }
+.svg-divider { stroke: var(--rule-soft); stroke-width: 1; }
+
+.etapa-check {
+  background: rgba(61, 82, 64, 0.04);
+  border: 1px solid rgba(61, 82, 64, 0.15);
+  padding: 0.85rem 1.1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--olive-deep);
+}
+
+.etapa-check strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.35rem;
+}
+
+.etapa-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.etapa-doc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--terra-deep);
+}
+
+.btn-concluido {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--paper-warm);
+  color: var(--olive-deep);
+  border: 1px solid var(--olive-light);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-concluido:hover {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.etapa.concluido .btn-concluido {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+
+.etapa.concluido .btn-concluido::before {
+  content: "✓ ";
+}
+
+/* ============ INDICADOR DE PROGRESSO ============ */
+.progresso {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 0.75rem 0;
+  margin-bottom: 0;
+  backdrop-filter: blur(8px);
+}
+
+.progresso-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.progresso-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.progresso-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progresso-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--olive), var(--olive-light));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.progresso-count {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.progresso-count span { color: var(--terra); }
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--paper-warm);
+  border-top: 1px solid var(--rule);
+  padding: 3rem 0;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.footer-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 1rem;
+}
+
+/* ============ PRINT ============ */
+@media print {
+  .progresso, .btn-concluido { display: none; }
+  body { background: white; }
+  .etapa { break-inside: avoid; box-shadow: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 2rem 0; }
+  section { padding: 2.5rem 0; }
+  .etapa { padding: 1.25rem 1.25rem; }
+  .etapa-header { flex-direction: column; gap: 0.5rem; }
+  .etapa-num { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- INDICADOR DE PROGRESSO -->
+<div class="progresso">
+  <div class="progresso-wrap">
+    <span class="progresso-label">Progresso</span>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="progresso-fill" style="width: 0%"></div>
+    </div>
+    <span class="progresso-count"><span id="progresso-atual">0</span>/10</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Bônus 2 · Tráfego com IA</p>
+    <h1>Setup inicial do <span class="accent">Meta</span></h1>
+    <p class="hero-tagline">Crie sua estrutura completa no Facebook Business Manager em 10 etapas práticas, do zero ao pixel rodando.</p>
+    <div class="hero-meta">
+      <span><strong>10</strong>etapas guiadas</span>
+      <span><strong>1h</strong>de configuração</span>
+      <span><strong>0</strong>linhas de código</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section style="padding-top: 1rem;">
+  <div class="wrap">
+    <div class="toc">
+      <p class="toc-title">Sumário</p>
+      <ol>
+        <li><a href="#conceitos">Conceitos básicos do Meta Ads</a></li>
+        <li><a href="#etapa-1">Criar conta no Facebook</a></li>
+        <li><a href="#etapa-2">Criar a Página (Fanpage)</a></li>
+        <li><a href="#etapa-3">Criar o Business Manager</a></li>
+        <li><a href="#etapa-4">Adicionar a Página ao Business Manager</a></li>
+        <li><a href="#etapa-5">Criar a Conta de Anúncios</a></li>
+        <li><a href="#etapa-6">Cadastrar forma de pagamento</a></li>
+        <li><a href="#etapa-7">Vincular o Instagram</a></li>
+        <li><a href="#etapa-8">Criar o Pixel (Conjunto de Dados)</a></li>
+        <li><a href="#etapa-9">Atribuir os ativos ao usuário</a></li>
+        <li><a href="#etapa-10">Conferir papéis de admin</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 0. CONCEITOS BÁSICOS -->
+<section id="conceitos">
+  <div class="wrap">
+    <span class="section-num">Seção 00 · Antes de configurar</span>
+    <h2>Conceitos básicos do Meta Ads</h2>
+
+    <p>Antes de criar as contas no Meta, entenda a hierarquia que organiza tudo. Você vai trabalhar dentro dessa estrutura todos os dias e, sem ela, fica fácil se perder no Gerenciador.</p>
+
+    <h3>A. A estrutura completa do Meta para anúncios</h3>
+
+    <p>O Meta organiza tudo em uma hierarquia que vai do mais geral (sua empresa) ao mais específico (o anúncio que a pessoa vê). A skill <code>/trafego-criar-campanha</code> do curso vai criar os 3 últimos níveis (Campanha, Conjunto e Anúncio) para você.</p>
+
+    <div class="info">
+      <span class="info-label">Hierarquia</span>
+      <pre class="tree"><span class="tree-bm">Business Manager</span>           <span class="tree-comment">a sua empresa no Meta</span>
+│
+├── <span class="tree-asset">Páginas do Facebook</span>        <span class="tree-comment">voz da marca</span>
+├── <span class="tree-asset">Contas do Instagram</span>        <span class="tree-comment">perfis comerciais</span>
+├── <span class="tree-asset">Conjuntos de Dados</span>         <span class="tree-comment">pixels do site</span>
+├── <span class="tree-asset">Catálogos</span>                  <span class="tree-comment">produtos para anúncios dinâmicos</span>
+├── <span class="tree-asset">Usuários</span>                   <span class="tree-comment">você, time, parceiros</span>
+│
+└── <span class="tree-account">Contas de Anúncios</span>         <span class="tree-comment">onde a verba mora</span>
+    │
+    ├── <span class="tree-asset">Forma de pagamento</span>
+    │
+    └── <span class="tree-campaign">Campanhas</span>                  <span class="tree-comment">a "missão"</span>
+        │
+        └── <span class="tree-campaign">Conjuntos de Anúncios</span>     <span class="tree-comment">"para quem e onde"</span>
+            │
+            └── <span class="tree-campaign">Anúncios</span>              <span class="tree-comment">"o que a pessoa vê"</span></pre>
+      <p class="info-caption">Cada nível tem uma decisão própria. O nível de cima nunca configura o de baixo.</p>
+    </div>
+
+    <h3>B. O que mora em cada nível</h3>
+
+    <h4>Business Manager</h4>
+    <p>O container de tudo. Não cria anúncio aqui, mas guarda todos os ativos da sua empresa: páginas, contas, pixels, usuários, formas de pagamento. Pense como o "CNPJ digital" da operação no Meta.</p>
+
+    <h4>Páginas, Instagram, Pixels, Catálogos, Usuários</h4>
+    <p>Ativos do Business Manager. Cada um existe sozinho dentro do BM e pode ser vinculado a anúncios depois. Não pertencem a uma conta de anúncios específica, são compartilhados entre todas as contas do BM.</p>
+
+    <h4>Conta de Anúncios</h4>
+    <p>Onde a verba é cobrada e onde as campanhas são criadas. Tem moeda, fuso horário e forma de pagamento próprios. 1 Business Manager pode ter várias contas de anúncios (uma para cada negócio, por exemplo).</p>
+
+    <h4>Campanha</h4>
+    <p>Dentro da conta de anúncios. Define o <strong>objetivo</strong> (Sales, Leads, Awareness), a categoria especial (se aplicável) e o orçamento se você escolher CBO.</p>
+
+    <h4>Conjunto de anúncios</h4>
+    <p>Dentro da campanha. Define <strong>público</strong> (idade, gênero, interesses, comportamentos, lookalike, custom audience), orçamento (se ABO), posicionamentos, agendamento e o evento de otimização (Purchase, Lead, View Content).</p>
+
+    <h4>Anúncio</h4>
+    <p>Dentro do conjunto. Define o <strong>criativo</strong> (imagem ou vídeo), copy (headline, texto principal, descrição), CTA e URL de destino.</p>
+
+    <h3>C. Tabela de referência rápida</h3>
+
+    <p>Quando você ficar em dúvida sobre onde mexer, consulte esta tabela. Ela responde "essa configuração mora em qual nível?".</p>
+
+    <table>
+      <thead>
+        <tr><th>Decisão</th><th>Mora em</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Razão social, dados fiscais</td><td class="cell-bm">Business Manager</td></tr>
+        <tr><td>Página (Fanpage)</td><td class="cell-bm">Business Manager</td></tr>
+        <tr><td>Conta do Instagram comercial</td><td class="cell-bm">Business Manager</td></tr>
+        <tr><td>Pixel do site</td><td class="cell-bm">Business Manager</td></tr>
+        <tr><td>Usuários e papéis</td><td class="cell-bm">Business Manager</td></tr>
+        <tr><td>Moeda e fuso horário</td><td class="cell-account">Conta de Anúncios</td></tr>
+        <tr><td>Forma de pagamento</td><td class="cell-account">Conta de Anúncios</td></tr>
+        <tr><td>Limite de gasto da conta</td><td class="cell-account">Conta de Anúncios</td></tr>
+        <tr><td>Objetivo (Sales, Leads)</td><td class="cell-campaign">Campanha</td></tr>
+        <tr><td>Categoria especial</td><td class="cell-campaign">Campanha</td></tr>
+        <tr><td>Orçamento CBO</td><td class="cell-campaign">Campanha</td></tr>
+        <tr><td>Público (idade, gênero, interesses, lookalike)</td><td class="cell-conjunto">Conjunto</td></tr>
+        <tr><td>Orçamento ABO</td><td class="cell-conjunto">Conjunto</td></tr>
+        <tr><td>Posicionamentos (Feed, Reels, Stories)</td><td class="cell-conjunto">Conjunto</td></tr>
+        <tr><td>Evento de otimização (Purchase, Lead)</td><td class="cell-conjunto">Conjunto</td></tr>
+        <tr><td>Agendamento (dias e horários)</td><td class="cell-conjunto">Conjunto</td></tr>
+        <tr><td>Imagem ou vídeo</td><td class="cell-anuncio">Anúncio</td></tr>
+        <tr><td>Headline, texto principal, descrição</td><td class="cell-anuncio">Anúncio</td></tr>
+        <tr><td>Botão de CTA</td><td class="cell-anuncio">Anúncio</td></tr>
+        <tr><td>URL de destino</td><td class="cell-anuncio">Anúncio</td></tr>
+      </tbody>
+    </table>
+
+    <h3>D. 3 modelos de estrutura de campanha</h3>
+
+    <p>Existem 3 modelos básicos para você testar e escalar. A notação é simples: <code>Campanhas - Conjuntos - Anúncios</code>.</p>
+
+    <div class="modelos">
+
+      <div class="modelo-card">
+        <h4>Modelo 1-1-X</h4>
+        <p style="font-size: 0.85rem; color: var(--ink-mute); margin-bottom: 0.5rem;">Testar criativo</p>
+        <pre>Campanha
+└── Conjunto (público A)
+    ├── Anúncio A (imagem)
+    ├── Anúncio B (vídeo)
+    └── Anúncio C (carrossel)</pre>
+        <p class="quando">Use quando você sabe quem é o público mas não sabe qual peça funciona.</p>
+      </div>
+
+      <div class="modelo-card">
+        <h4>Modelo 1-X-1</h4>
+        <p style="font-size: 0.85rem; color: var(--ink-mute); margin-bottom: 0.5rem;">Testar público</p>
+        <pre>Campanha
+├── Conjunto A (público 1)
+│   └── 1 anúncio
+├── Conjunto B (público 2)
+│   └── 1 anúncio
+└── Conjunto C (público 3)
+    └── 1 anúncio</pre>
+        <p class="quando">Use quando o criativo está validado mas você não sabe qual segmento compra mais barato.</p>
+      </div>
+
+      <div class="modelo-card">
+        <h4>Modelo X-1-1</h4>
+        <p style="font-size: 0.85rem; color: var(--ink-mute); margin-bottom: 0.5rem;">Escalar</p>
+        <pre>Campanha 1 (R$50/dia)
+└── Conjunto vencedor
+
+Campanha 2 (R$100/dia)
+└── Mesmo conjunto
+
+Campanha 3 (R$200/dia)
+└── Mesmo conjunto</pre>
+        <p class="quando">Use quando a campanha original já dá lucro e você quer escalar sem destruir o aprendizado.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ AS 9 ETAPAS ============ -->
+<section>
+  <div class="wrap">
+    <span class="section-num">Seção 01 · Mão na massa</span>
+    <h2>As 10 etapas de configuração</h2>
+
+    <p>Siga as etapas na ordem. Cada uma depende da anterior. Quando concluir, marque o card para acompanhar o progresso no topo da página.</p>
+
+    <blockquote>
+      Os diagramas em cada etapa ilustram a tela e o caminho a seguir. Não são fotos das telas reais da Meta (que mudam com frequência), são representações fiéis dos campos e botões que você vai encontrar.
+    </blockquote>
+
+    <div class="etapas">
+
+      <!-- ETAPA 1 -->
+      <div class="etapa" id="etapa-1" data-etapa="1">
+        <div class="etapa-header">
+          <span class="etapa-num">01</span>
+          <h3 class="etapa-title">Criar conta no Facebook (se ainda não tem)</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> facebook.com</span><span><strong>Tempo:</strong> 3 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Toda a estrutura do Meta nasce a partir de uma conta pessoal do Facebook. É ela que vai ser o administrador do Business Manager.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Acesse <code>facebook.com</code> e clique em <strong>Criar nova conta</strong>.</li>
+          <li>Preencha nome, email, senha e data de nascimento.</li>
+          <li>Confirme o email recebido.</li>
+          <li>Faça login com a conta recém-criada.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Tela de cadastro · facebook.com</span>
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de cadastro do Facebook">
+            <rect class="svg-bg" x="20" y="20" width="560" height="280" rx="10"/>
+            <text class="svg-title" x="60" y="60">Criar nova conta</text>
+            <text class="svg-meta" x="60" y="78">PREENCHA OS CAMPOS ABAIXO</text>
+            <line class="svg-divider" x1="60" y1="92" x2="540" y2="92"/>
+
+            <text class="svg-label" x="60" y="118">Nome</text>
+            <rect class="svg-input" x="60" y="126" width="220" height="32" rx="4"/>
+            <text class="svg-value" x="70" y="146">Seu nome</text>
+
+            <text class="svg-label" x="300" y="118">Sobrenome</text>
+            <rect class="svg-input" x="300" y="126" width="220" height="32" rx="4"/>
+            <text class="svg-value" x="310" y="146">Seu sobrenome</text>
+
+            <text class="svg-label" x="60" y="180">Email</text>
+            <rect class="svg-input-active" x="60" y="188" width="460" height="32" rx="4"/>
+            <text class="svg-value" x="70" y="208">voce@email.com</text>
+
+            <text class="svg-label" x="60" y="240">Senha</text>
+            <rect class="svg-input" x="60" y="248" width="220" height="32" rx="4"/>
+
+            <rect class="svg-button" x="300" y="248" width="220" height="32" rx="4"/>
+            <text class="svg-button-text" x="380" y="269" font-size="13">Criar conta</text>
+
+            <path class="svg-arrow" d="M 540 204 L 555 204 L 555 264 L 525 264"/>
+            <polygon class="svg-accent" points="525,260 515,264 525,268"/>
+          </svg>
+          <p class="diagrama-caption">Os campos exatos podem variar. O essencial: nome, email, senha, data de nascimento.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          Você consegue fazer login em facebook.com e vê seu feed pessoal.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/help/188157731232424" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(1)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div class="etapa" id="etapa-2" data-etapa="2">
+        <div class="etapa-header">
+          <span class="etapa-num">02</span>
+          <h3 class="etapa-title">Criar a Página (Fanpage)</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> facebook.com/pages/create</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Anúncios no Meta sempre saem em nome de uma Página, nunca de um perfil pessoal. Sem Página, não roda anúncio.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Acesse <code>facebook.com/pages/create</code>.</li>
+          <li>Escolha o tipo: <strong>Negócio ou marca</strong>.</li>
+          <li>Preencha o nome da Página (o nome do seu negócio).</li>
+          <li>Escolha a categoria que melhor descreve o que você oferece.</li>
+          <li>Adicione foto de perfil (logo) e foto de capa.</li>
+          <li>Complete a seção "Sobre" com 1 a 2 frases sobre o negócio.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Criar Página · facebook.com/pages/create</span>
+          <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de criação de Página">
+            <rect class="svg-bg" x="20" y="20" width="560" height="320" rx="10"/>
+            <text class="svg-title" x="60" y="60">Informações da Página</text>
+            <line class="svg-divider" x1="60" y1="78" x2="540" y2="78"/>
+
+            <text class="svg-label" x="60" y="106">Nome da Página</text>
+            <rect class="svg-input-active" x="60" y="114" width="460" height="34" rx="4"/>
+            <text class="svg-value" x="70" y="135">Nome do seu negócio</text>
+
+            <text class="svg-label" x="60" y="174">Categoria</text>
+            <rect class="svg-input" x="60" y="182" width="220" height="34" rx="4"/>
+            <text class="svg-value" x="70" y="203">Educação · Marketing</text>
+            <polygon class="svg-accent" points="265,194 275,194 270,202"/>
+
+            <text class="svg-label" x="60" y="242">Bio (opcional)</text>
+            <rect class="svg-input" x="60" y="250" width="460" height="50" rx="4"/>
+            <text class="svg-value" x="70" y="272">1 a 2 frases sobre o que você faz</text>
+
+            <rect class="svg-button" x="60" y="316" width="120" height="14" rx="4" opacity="0"/>
+            <rect class="svg-button" x="380" y="306" width="140" height="34" rx="4"/>
+            <text class="svg-button-text" x="408" y="328" font-size="13">Criar Página</text>
+
+            <path class="svg-arrow" d="M 540 131 L 555 131 L 555 322 L 525 322"/>
+            <polygon class="svg-accent" points="525,318 515,322 525,326"/>
+          </svg>
+          <p class="diagrama-caption">Comece pelo nome da Página, depois a categoria, depois a bio. Tudo pode ser editado depois.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          A Página aparece no menu lateral do seu Facebook e tem URL própria do tipo <code>facebook.com/sua-pagina</code>.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/pages" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(2)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 3 -->
+      <div class="etapa" id="etapa-3" data-etapa="3">
+        <div class="etapa-header">
+          <span class="etapa-num">03</span>
+          <h3 class="etapa-title">Criar o Business Manager</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> business.facebook.com</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          O Business Manager (BM) é o portfólio empresarial onde todos os seus ativos do Meta vão morar. Sem ele, não há como criar Conta de Anúncios profissional, atribuir parceiros nem acessar a Marketing API.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Acesse <code>business.facebook.com</code> e clique em <strong>Criar conta</strong>.</li>
+          <li>Preencha o nome do seu negócio (igual ao da Página).</li>
+          <li>Preencha seu nome completo (admin) e email de trabalho.</li>
+          <li>Confirme o email recebido.</li>
+          <li>No primeiro acesso, complete os dados da empresa: país, endereço, telefone, site.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Business Manager · business.facebook.com</span>
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela inicial do Business Manager">
+            <rect class="svg-bg" x="20" y="20" width="560" height="280" rx="10"/>
+            <rect fill="var(--paper-warm)" x="20" y="20" width="560" height="48" rx="10"/>
+            <rect fill="var(--paper-warm)" x="20" y="50" width="560" height="18"/>
+            <circle class="svg-olive" cx="48" cy="44" r="10"/>
+            <text class="svg-title" x="70" y="50" font-size="14">Meta Business Suite</text>
+
+            <text class="svg-title" x="60" y="110" font-size="22">Comece pela sua empresa</text>
+            <text class="svg-value" x="60" y="138" fill="var(--ink-mute)">Crie seu portfólio empresarial em 2 minutos.</text>
+            <text class="svg-value" x="60" y="156" fill="var(--ink-mute)">Gerencie páginas, contas, pixels e usuários num único lugar.</text>
+
+            <rect class="svg-button" x="60" y="200" width="180" height="40" rx="6"/>
+            <text class="svg-button-text" x="105" y="225" font-size="14">Criar conta</text>
+
+            <rect class="svg-input" x="260" y="200" width="180" height="40" rx="6"/>
+            <text class="svg-value" x="290" y="225">Já tenho conta</text>
+
+            <path class="svg-arrow" d="M 150 270 L 150 248"/>
+            <polygon class="svg-accent" points="146,252 150,242 154,252"/>
+            <text class="svg-meta" x="105" y="288">CLIQUE AQUI</text>
+          </svg>
+          <p class="diagrama-caption">A tela inicial do business.facebook.com tem o botão de criar conta logo no início.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          Você consegue acessar <code>business.facebook.com/latest/settings</code> e vê o painel de configurações do BM.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/1710077379203657" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(3)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 4 -->
+      <div class="etapa" id="etapa-4" data-etapa="4">
+        <div class="etapa-header">
+          <span class="etapa-num">04</span>
+          <h3 class="etapa-title">Adicionar a Página ao Business Manager</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> BM &gt; Configurações &gt; Contas &gt; Páginas</span><span><strong>Tempo:</strong> 3 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          A Página criada na Etapa 2 precisa ser vinculada ao Business Manager para que você possa anunciar por ela e gerenciar permissões.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Em <code>business.facebook.com/latest/settings</code>, no menu lateral, clique em <strong>Contas</strong>.</li>
+          <li>Clique em <strong>Páginas</strong>.</li>
+          <li>Clique no botão <strong>Adicionar</strong> e escolha <strong>Adicionar uma Página</strong> (não criar uma nova).</li>
+          <li>Digite o nome da Página criada na Etapa 2 e selecione.</li>
+          <li>Confirme.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Adicionar Página ao BM · Configurações</span>
+          <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vincular Página ao Business Manager">
+            <rect class="svg-bg" x="20" y="20" width="560" height="300" rx="10"/>
+
+            <rect fill="var(--paper-warm)" x="20" y="20" width="170" height="300" rx="10 0 0 10"/>
+            <text class="svg-meta" x="36" y="48">MENU LATERAL</text>
+            <text class="svg-value" x="36" y="78">Usuários</text>
+            <rect fill="var(--paper-deep)" x="28" y="92" width="154" height="28" rx="4"/>
+            <text class="svg-value" x="36" y="111" fill="var(--terra-deep)" font-weight="600">Contas</text>
+            <text class="svg-value" x="50" y="135" fill="var(--ink-mute)">Páginas</text>
+            <circle class="svg-accent" cx="44" cy="131" r="3"/>
+            <text class="svg-value" x="50" y="156" fill="var(--ink-mute)">Contas de anúncios</text>
+            <text class="svg-value" x="50" y="177" fill="var(--ink-mute)">Instagram</text>
+            <text class="svg-value" x="50" y="198" fill="var(--ink-mute)">Conjuntos de Dados</text>
+
+            <text class="svg-title" x="220" y="60">Páginas</text>
+            <rect class="svg-button" x="440" y="42" width="120" height="32" rx="4"/>
+            <text class="svg-button-text" x="478" y="64" font-size="13">+ Adicionar</text>
+
+            <line class="svg-divider" x1="220" y1="90" x2="560" y2="90"/>
+            <rect class="svg-input" x="220" y="110" width="340" height="44" rx="4"/>
+            <circle class="svg-olive" cx="244" cy="132" r="14"/>
+            <text class="svg-value" x="270" y="130">Sua Página</text>
+            <text class="svg-meta" x="270" y="145">ADMIN · 1 acesso</text>
+
+            <text class="svg-meta" x="220" y="190">EM BRANCO ATÉ VOCÊ ADICIONAR</text>
+
+            <path class="svg-arrow" d="M 500 100 L 500 84"/>
+            <polygon class="svg-accent" points="496,88 500,78 504,88"/>
+          </svg>
+          <p class="diagrama-caption">No menu lateral, em "Contas", entra em "Páginas" e clica "Adicionar" no canto superior direito.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          A Página aparece na lista em <code>BM &gt; Contas &gt; Páginas</code> com seu nome como administrador.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/1216572100875147" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(4)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 5 -->
+      <div class="etapa" id="etapa-5" data-etapa="5">
+        <div class="etapa-header">
+          <span class="etapa-num">05</span>
+          <h3 class="etapa-title">Criar a Conta de Anúncios dentro do Business Manager</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> BM &gt; Contas &gt; Contas de anúncios</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          A Conta de Anúncios é o lugar onde a verba mora e onde as campanhas são criadas. Tem moeda, fuso horário e forma de pagamento próprios. Sem ela, você não consegue subir nem uma campanha de teste.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Em <code>business.facebook.com/latest/settings</code>, vá em <strong>Contas &gt; Contas de anúncios</strong>.</li>
+          <li>Clique em <strong>Adicionar &gt; Criar uma nova conta de anúncios</strong>.</li>
+          <li>Preencha o <strong>nome da conta</strong> (use algo descritivo, ex: "Perpétuo Curso X" ou "Lançamento 2026").</li>
+          <li>Selecione a <strong>moeda</strong>: BRL (Real).</li>
+          <li>Selecione o <strong>fuso horário</strong>: America/Sao_Paulo (GMT-3).</li>
+          <li>Avance e atribua a conta para você mesmo com <strong>Controle total</strong>.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Criar Conta de Anúncios · Configurações</span>
+          <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Criação da Conta de Anúncios">
+            <rect class="svg-bg" x="20" y="20" width="560" height="300" rx="10"/>
+            <text class="svg-title" x="60" y="58">Nova conta de anúncios</text>
+            <line class="svg-divider" x1="60" y1="76" x2="540" y2="76"/>
+
+            <text class="svg-label" x="60" y="104">Nome da conta</text>
+            <rect class="svg-input-active" x="60" y="112" width="460" height="32" rx="4"/>
+            <text class="svg-value" x="70" y="132">Curso Tráfego com IA</text>
+
+            <text class="svg-label" x="60" y="172">Moeda</text>
+            <rect class="svg-input" x="60" y="180" width="220" height="32" rx="4"/>
+            <text class="svg-value" x="70" y="200" fill="var(--terra-deep)" font-weight="600">BRL · Real</text>
+            <polygon class="svg-accent" points="265,194 275,194 270,202"/>
+
+            <text class="svg-label" x="300" y="172">Fuso horário</text>
+            <rect class="svg-input" x="300" y="180" width="220" height="32" rx="4"/>
+            <text class="svg-value" x="310" y="200" fill="var(--terra-deep)" font-weight="600">America/Sao_Paulo</text>
+
+            <text class="svg-label" x="60" y="240">Atribuição</text>
+            <rect class="svg-input" x="60" y="248" width="460" height="32" rx="4"/>
+            <text class="svg-value" x="70" y="268">Você (Admin) · Controle total</text>
+
+            <rect class="svg-button" x="380" y="296" width="140" height="14" rx="4" opacity="0"/>
+            <rect class="svg-button" x="380" y="290" width="140" height="20" rx="4"/>
+            <text class="svg-button-text" x="408" y="305" font-size="11">Avançar</text>
+
+            <path class="svg-arrow" d="M 540 196 L 555 196 L 555 196"/>
+            <text class="svg-meta" x="60" y="316">CAMPOS-CHAVE: NOME, MOEDA, FUSO</text>
+          </svg>
+          <p class="diagrama-caption">Moeda e fuso definem como tudo será cobrado e reportado. Não dá pra mudar depois sem dor.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          A Conta aparece na lista em <code>BM &gt; Contas &gt; Contas de anúncios</code> com um <strong>ID numérico</strong> (você vai usar esse ID quando rodar <code>/trafego-conexao</code> na Aula 2).
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/910137316041095" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(5)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 6 -->
+      <div class="etapa" id="etapa-6" data-etapa="6">
+        <div class="etapa-header">
+          <span class="etapa-num">06</span>
+          <h3 class="etapa-title">Cadastrar forma de pagamento</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> Gerenciador de Anúncios &gt; Cobrança</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Sem forma de pagamento ativa, a campanha sobe mas não ativa nem entrega. O Meta cobra de acordo com o gasto, não na hora de criar.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Em <code>business.facebook.com</code>, abra a Conta de Anúncios criada na Etapa 5.</li>
+          <li>No menu lateral, clique em <strong>Cobrança</strong> ou <strong>Configurações de pagamento</strong>.</li>
+          <li>Clique em <strong>Adicionar forma de pagamento</strong>.</li>
+          <li>Escolha: <strong>Cartão de crédito</strong>, <strong>PIX</strong> ou <strong>Boleto</strong> (a depender da disponibilidade na sua região).</li>
+          <li>Preencha os dados e confirme.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Formas de pagamento · Cobrança</span>
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opções de forma de pagamento">
+            <rect class="svg-bg" x="20" y="20" width="560" height="240" rx="10"/>
+            <text class="svg-title" x="60" y="58">Adicionar forma de pagamento</text>
+            <text class="svg-meta" x="60" y="76">ESCOLHA UMA DAS OPÇÕES</text>
+            <line class="svg-divider" x1="60" y1="92" x2="540" y2="92"/>
+
+            <rect class="svg-input-active" x="60" y="112" width="150" height="100" rx="6"/>
+            <rect class="svg-accent-bg" x="76" y="130" width="118" height="34" rx="4"/>
+            <text class="svg-value" x="92" y="152" fill="var(--terra-deep)" font-weight="600" font-size="11">VISA · 4424</text>
+            <text class="svg-title" x="92" y="190" font-size="14">Cartão</text>
+            <text class="svg-meta" x="92" y="204">CRÉDITO</text>
+
+            <rect class="svg-input" x="225" y="112" width="150" height="100" rx="6"/>
+            <circle class="svg-olive" cx="300" cy="148" r="20"/>
+            <text class="svg-button-text" x="290" y="153" font-size="14">PIX</text>
+            <text class="svg-title" x="265" y="190" font-size="14">PIX</text>
+            <text class="svg-meta" x="259" y="204">INSTANTÂNEO</text>
+
+            <rect class="svg-input" x="390" y="112" width="150" height="100" rx="6"/>
+            <rect fill="var(--terra-light)" x="412" y="130" width="106" height="34" rx="4"/>
+            <text class="svg-value" x="438" y="152" font-size="11" fill="var(--ink)" font-weight="600">000000000</text>
+            <text class="svg-title" x="430" y="190" font-size="14">Boleto</text>
+            <text class="svg-meta" x="420" y="204">3 DIAS ÚTEIS</text>
+
+            <text class="svg-meta" x="60" y="244">CARTÃO É ATIVADO NA HORA · PIX EM MINUTOS · BOLETO PRECISA DE COMPENSAÇÃO</text>
+          </svg>
+          <p class="diagrama-caption">Para começar a anunciar no mesmo dia, escolha Cartão ou PIX. Boleto leva 1 a 3 dias úteis.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          A forma de pagamento aparece em <strong>Cobrança</strong> como <strong>Ativa</strong> ou <strong>Verificada</strong>.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/1709008811554134" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(6)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 7 -->
+      <div class="etapa" id="etapa-7" data-etapa="7">
+        <div class="etapa-header">
+          <span class="etapa-num">07</span>
+          <h3 class="etapa-title">Vincular o Instagram (se for usar)</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> BM &gt; Contas &gt; Contas do Instagram</span><span><strong>Tempo:</strong> 3 min</span><span><strong>Opcional</strong> se anunciar só no Facebook</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Para rodar anúncios em Reels, Stories e Feed do Instagram, o perfil precisa estar vinculado ao Business Manager. Sem isso, os anúncios só aparecem no Facebook.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Confirme que seu Instagram é conta <strong>profissional</strong> (Comercial ou Criador). Se não for, troque pelo app: <code>Perfil &gt; Menu &gt; Configurações e privacidade &gt; Ferramentas e controles para empresas</code>.</li>
+          <li>Em <code>business.facebook.com/latest/settings</code>, vá em <strong>Contas &gt; Contas do Instagram</strong>.</li>
+          <li>Clique em <strong>Adicionar</strong> e faça login com a conta do Instagram.</li>
+          <li>Confirme a vinculação com a Página criada na Etapa 2.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Vincular Instagram · Contas do Instagram</span>
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinculação do Instagram comercial à Página">
+            <rect class="svg-bg" x="20" y="20" width="560" height="240" rx="10"/>
+
+            <circle fill="var(--terra-light)" cx="130" cy="120" r="42"/>
+            <text class="svg-button-text" x="106" y="125" font-size="18">IG</text>
+            <text class="svg-meta" x="98" y="180">INSTAGRAM COMERCIAL</text>
+            <text class="svg-value" x="92" y="196">@suamarca</text>
+
+            <path class="svg-arrow" d="M 185 120 L 235 120"/>
+            <polygon class="svg-accent" points="240,120 230,116 230,124"/>
+
+            <circle class="svg-olive" cx="300" cy="120" r="42"/>
+            <text class="svg-button-text" x="278" y="125" font-size="18">f</text>
+            <text class="svg-meta" x="270" y="180">PÁGINA DO FACEBOOK</text>
+            <text class="svg-value" x="262" y="196">Sua Página</text>
+
+            <path class="svg-arrow" d="M 355 120 L 405 120"/>
+            <polygon class="svg-accent" points="410,120 400,116 400,124"/>
+
+            <rect class="svg-input-active" x="430" y="80" width="120" height="80" rx="8"/>
+            <text class="svg-title" x="448" y="118" font-size="13">Business</text>
+            <text class="svg-title" x="448" y="135" font-size="13">Manager</text>
+            <text class="svg-meta" x="446" y="180">CONTAINER</text>
+
+            <text class="svg-meta" x="60" y="232">FLUXO: INSTAGRAM COMERCIAL → PÁGINA → BUSINESS MANAGER</text>
+            <text class="svg-meta" x="60" y="246">SEM ESSA CADEIA, ANÚNCIOS EM REELS E STORIES NÃO SOBEM</text>
+          </svg>
+          <p class="diagrama-caption">O Instagram precisa ser conta comercial e estar vinculado à Página antes de entrar no BM.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          O Instagram aparece em <code>BM &gt; Contas &gt; Contas do Instagram</code> vinculado à sua Página.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/898752960195806" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(7)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 8 -->
+      <div class="etapa" id="etapa-8" data-etapa="8">
+        <div class="etapa-header">
+          <span class="etapa-num">08</span>
+          <h3 class="etapa-title">Criar o Pixel (Conjunto de Dados)</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> eventsmanager.facebook.com</span><span><strong>Tempo:</strong> 5 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          O Pixel é o que conecta as ações do seu site (visitas, compras, leads) com o algoritmo do Meta. Sem ele, o algoritmo não tem para quem otimizar e suas campanhas viram tiro no escuro. Aqui você só <strong>cria</strong> o Pixel no Meta. A <strong>instalação</strong> no site está no Bônus 3.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Acesse <code>eventsmanager.facebook.com</code>.</li>
+          <li>Clique em <strong>Conectar fontes de dados</strong> ou no botão <strong>+ verde</strong> no menu lateral.</li>
+          <li>Escolha <strong>Web</strong> como tipo de fonte.</li>
+          <li>Escolha <strong>Meta Pixel</strong> (não Conversions API ainda; isso vem depois).</li>
+          <li>Dê um nome ao Pixel (ex: <strong>Pixel Principal</strong>).</li>
+          <li>Cole a URL do seu site.</li>
+          <li>Confirme. O Meta gera um <strong>Pixel ID</strong> de 15 dígitos.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Events Manager · eventsmanager.facebook.com</span>
+          <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Criação do Pixel no Events Manager">
+            <rect class="svg-bg" x="20" y="20" width="560" height="300" rx="10"/>
+
+            <rect fill="var(--paper-warm)" x="20" y="20" width="180" height="300" rx="10 0 0 10"/>
+            <text class="svg-meta" x="36" y="48">FONTES DE DADOS</text>
+            <rect fill="var(--paper-deep)" x="28" y="62" width="164" height="32" rx="4"/>
+            <circle class="svg-accent" cx="44" cy="78" r="4"/>
+            <text class="svg-value" x="56" y="83" fill="var(--terra-deep)" font-weight="600">Meta Pixel</text>
+
+            <text class="svg-value" x="56" y="118" fill="var(--ink-mute)">Conversions API</text>
+            <text class="svg-value" x="56" y="138" fill="var(--ink-mute)">App de celular</text>
+            <text class="svg-value" x="56" y="158" fill="var(--ink-mute)">Loja física</text>
+
+            <rect class="svg-button" x="36" y="262" width="148" height="32" rx="6"/>
+            <text class="svg-button-text" x="48" y="282" font-size="11">+ Conectar fonte</text>
+
+            <text class="svg-title" x="222" y="58">Meta Pixel</text>
+            <text class="svg-meta" x="222" y="76">CONJUNTO DE DADOS WEB</text>
+            <line class="svg-divider" x1="222" y1="92" x2="560" y2="92"/>
+
+            <text class="svg-label" x="222" y="116">Nome do Pixel</text>
+            <rect class="svg-input-active" x="222" y="124" width="318" height="32" rx="4"/>
+            <text class="svg-value" x="232" y="144">Pixel Principal</text>
+
+            <text class="svg-label" x="222" y="184">URL do site</text>
+            <rect class="svg-input" x="222" y="192" width="318" height="32" rx="4"/>
+            <text class="svg-value" x="232" y="212">seusite.com.br</text>
+
+            <rect class="svg-accent-bg" x="222" y="252" width="318" height="44" rx="6"/>
+            <text class="svg-meta" x="234" y="270">PIXEL ID GERADO</text>
+            <text class="svg-value" x="234" y="288" fill="var(--terra-deep)" font-weight="600" font-family="JetBrains Mono">1234567890123456</text>
+
+            <path class="svg-arrow" d="M 100 252 L 100 240"/>
+            <polygon class="svg-accent" points="96,244 100,234 104,244"/>
+          </svg>
+          <p class="diagrama-caption">Após confirmar, o Meta gera um ID de 15 a 16 dígitos. Esse é o número que vai para o seu site no Bônus 3.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          O Pixel aparece em <code>Events Manager &gt; Conjuntos de Dados</code> com um ID numérico. Esse ID é o que você precisa copiar para instalar nas suas páginas (Bônus 3).
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/952192354843755" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(8)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 9 -->
+      <div class="etapa" id="etapa-9" data-etapa="9">
+        <div class="etapa-header">
+          <span class="etapa-num">09</span>
+          <h3 class="etapa-title">Atribuir os ativos ao seu usuário</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> BM &gt; Usuários &gt; Pessoas &gt; (seu nome) &gt; Adicionar ativos</span><span><strong>Tempo:</strong> 3 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Criar Página, Conta de Anúncios e Pixel não é suficiente. Você precisa atribuir cada ativo ao seu usuário (e a outros usuários da equipe, se houver). Sem isso, mesmo sendo admin do BM, você não consegue editar/anunciar nos ativos. Isso é o mesmo procedimento que vai ser usado depois para atribuir os ativos a um <strong>Usuário do Sistema</strong> na Aula 2 (caminho App, geração de token permanente).
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Em <code>business.facebook.com/latest/settings</code>, vá em <strong>Usuários &gt; Pessoas</strong>.</li>
+          <li>Clique no seu nome na lista.</li>
+          <li>No painel lateral, clique em <strong>Adicionar ativos</strong>.</li>
+          <li>Atribua cada ativo, marcando o checkbox + escolhendo o papel:
+            <ul style="margin-top: 0.5rem;">
+              <li><strong>Páginas:</strong> marque a Página criada na Etapa 2. Papel: <strong>Acesso total</strong> (ou "Anunciar" se quiser limitar).</li>
+              <li><strong>Contas de anúncios:</strong> marque a Conta criada na Etapa 5. Papel: <strong>Acesso total</strong>.</li>
+              <li><strong>Contas do Instagram:</strong> se vinculou na Etapa 7, marque a conta do Instagram. Papel: <strong>Anúncios</strong>.</li>
+              <li><strong>Conjuntos de Dados:</strong> marque o Pixel criado na Etapa 8. Papel: <strong>Gerenciar conjunto de dados</strong>.</li>
+            </ul>
+          </li>
+          <li>Clique em <strong>Salvar alterações</strong>.</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Atribuir ativos ao usuário · Business Manager</span>
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modal de atribuição de ativos ao usuário no Business Manager">
+            <rect class="svg-bg" x="20" y="20" width="560" height="280" rx="10"/>
+            <text class="svg-title" x="60" y="58">Atribuir ativos a Você</text>
+            <text class="svg-meta" x="60" y="76">MARQUE OS ATIVOS QUE O USUÁRIO PRECISA ACESSAR</text>
+            <line class="svg-divider" x1="60" y1="92" x2="540" y2="92"/>
+
+            <rect class="svg-input-active" x="60" y="108" width="220" height="42" rx="6"/>
+            <text class="svg-meta" x="76" y="124">PÁGINA</text>
+            <text class="svg-value" x="76" y="142" font-weight="600">Sua Página</text>
+            <rect fill="var(--olive)" x="200" y="120" width="70" height="22" rx="11"/>
+            <text class="svg-button-text" x="210" y="135" font-size="9">ACESSO TOTAL</text>
+
+            <rect class="svg-input-active" x="300" y="108" width="240" height="42" rx="6"/>
+            <text class="svg-meta" x="316" y="124">CONTA DE ANÚNCIOS</text>
+            <text class="svg-value" x="316" y="142" font-weight="600">Sua Conta de Anúncios</text>
+            <rect fill="var(--olive)" x="460" y="120" width="70" height="22" rx="11"/>
+            <text class="svg-button-text" x="470" y="135" font-size="9">ACESSO TOTAL</text>
+
+            <rect class="svg-input-active" x="60" y="162" width="220" height="42" rx="6"/>
+            <text class="svg-meta" x="76" y="178">INSTAGRAM</text>
+            <text class="svg-value" x="76" y="196" font-weight="600">@suamarca</text>
+            <rect fill="var(--terra)" x="218" y="174" width="52" height="22" rx="11"/>
+            <text class="svg-button-text" x="226" y="189" font-size="9">ANÚNCIOS</text>
+
+            <rect class="svg-input-active" x="300" y="162" width="240" height="42" rx="6"/>
+            <text class="svg-meta" x="316" y="178">CONJUNTO DE DADOS</text>
+            <text class="svg-value" x="316" y="196" font-weight="600">Pixel Principal</text>
+            <rect fill="var(--gold)" x="450" y="174" width="80" height="22" rx="11"/>
+            <text class="svg-button-text" x="456" y="189" font-size="9">GERENCIAR</text>
+
+            <text class="svg-meta" x="60" y="232">CADA NÍVEL DE ACESSO DEFINE O QUE VOCÊ PODE FAZER NAQUELE ATIVO</text>
+
+            <rect fill="var(--terra)" x="440" y="252" width="100" height="32" rx="6"/>
+            <text class="svg-button-text" x="450" y="272" font-size="11">Salvar alterações</text>
+          </svg>
+          <p class="diagrama-caption">Você marca cada ativo e escolhe o papel apropriado. Repita o processo para outros usuários da equipe se houver.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          Em <code>Usuários &gt; Pessoas</code>, clicando no seu nome, a coluna "Ativos atribuídos" lista a Página, a Conta de Anúncios, o Pixel e o Instagram (se aplicável) que você marcou.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/2169003770027706" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(9)">Marcar como concluído</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 10 -->
+      <div class="etapa" id="etapa-10" data-etapa="10">
+        <div class="etapa-header">
+          <span class="etapa-num">10</span>
+          <h3 class="etapa-title">Conferir papéis de admin no Business Manager</h3>
+        </div>
+        <p class="etapa-meta"><span><strong>Onde:</strong> BM &gt; Usuários &gt; Pessoas</span><span><strong>Tempo:</strong> 2 min</span></p>
+
+        <div class="etapa-why">
+          <strong>Por que esta etapa importa</strong>
+          Para usar o caminho <strong>App</strong> da Aula 2 (gerar token permanente via Usuário do Sistema), você precisa ser <strong>admin</strong> do Business Manager. Se você só for "anunciante" ou "analista", a etapa do token falha.
+        </div>
+
+        <ol class="etapa-steps">
+          <li>Em <code>business.facebook.com/latest/settings</code>, vá em <strong>Usuários &gt; Pessoas</strong>.</li>
+          <li>Localize seu nome na lista.</li>
+          <li>Confirme que ao lado do seu nome aparece <strong>Admin</strong>.</li>
+          <li>Se não aparecer, clique no seu nome e altere o papel para <strong>Admin</strong> (você precisa de outro admin para fazer isso; se for o único usuário, já é admin por padrão).</li>
+        </ol>
+
+        <div class="diagrama">
+          <span class="diagrama-label">Usuários e papéis · Pessoas</span>
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tabela de usuários e papéis no Business Manager">
+            <rect class="svg-bg" x="20" y="20" width="560" height="240" rx="10"/>
+            <text class="svg-title" x="60" y="58">Pessoas com acesso ao BM</text>
+            <line class="svg-divider" x1="60" y1="76" x2="540" y2="76"/>
+
+            <text class="svg-meta" x="60" y="100">USUÁRIO</text>
+            <text class="svg-meta" x="280" y="100">EMAIL</text>
+            <text class="svg-meta" x="460" y="100">PAPEL</text>
+
+            <line class="svg-divider" x1="60" y1="110" x2="540" y2="110"/>
+
+            <rect class="svg-accent-bg" x="50" y="124" width="500" height="44" rx="6"/>
+            <circle class="svg-olive" cx="76" cy="146" r="14"/>
+            <text class="svg-value" x="100" y="151" font-weight="600">Você</text>
+            <text class="svg-value" x="280" y="151" fill="var(--ink-mute)">voce@email.com</text>
+            <rect fill="var(--olive)" x="460" y="134" width="70" height="24" rx="12"/>
+            <text class="svg-button-text" x="476" y="151" font-size="11">ADMIN</text>
+
+            <circle fill="var(--paper-deep)" cx="76" cy="194" r="14"/>
+            <text class="svg-value" x="100" y="199">Sócio (opcional)</text>
+            <text class="svg-value" x="280" y="199" fill="var(--ink-mute)">socio@email.com</text>
+            <rect class="svg-input" x="460" y="182" width="70" height="24" rx="12"/>
+            <text class="svg-value" x="468" y="199" font-size="11" fill="var(--ink-mute)">Anunciante</text>
+
+            <text class="svg-meta" x="60" y="244">PRECISA SER ADMIN PARA GERAR TOKEN PERMANENTE NA AULA 2 (CAMINHO APP)</text>
+          </svg>
+          <p class="diagrama-caption">Só Admin consegue criar Usuário do Sistema. Anunciante e Analista têm acesso limitado.</p>
+        </div>
+
+        <div class="etapa-check">
+          <strong>Como saber se funcionou</strong>
+          Seu nome aparece em <code>Usuários &gt; Pessoas</code> com a etiqueta <strong>Admin</strong>.
+        </div>
+
+        <div class="etapa-footer">
+          <a href="https://www.facebook.com/business/help/300740598652194" class="etapa-doc" target="_blank">Doc oficial →</a>
+          <button class="btn-concluido" onclick="toggleEtapa(10)">Marcar como concluído</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section>
+  <div class="wrap">
+    <span class="section-num">Próximo passo</span>
+    <h2>Está tudo pronto?</h2>
+
+    <p>Se as 10 etapas estão marcadas como concluídas, você tem a infraestrutura completa do Meta funcionando. Agora é a hora de voltar para o curso e seguir para a <strong>Aula 2</strong>.</p>
+
+    <p>Na Aula 2, você vai rodar <code>/trafego-conexao</code> no Claude Desktop e conectar essa estrutura à IA. A skill vai detectar tudo que você criou aqui e preencher o <code>.env</code> automaticamente.</p>
+
+    <blockquote>
+      Se alguma etapa ficou <strong>Atenção</strong> ou <strong>Problema</strong>, resolva antes de seguir. A Aula 2 não conclui sem todos os 5 itens críticos (Business Manager, Página, Conta de Anúncios, Forma de pagamento, Pixel).
+    </blockquote>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="wrap">
+    <p>Bônus 2 · Setup inicial do Meta</p>
+    <p class="footer-meta">Curso Tráfego com IA · Esta página funciona offline</p>
+  </div>
+</div>
+
+<script>
+const TOTAL = 10;
+
+function loadConcluidos() {
+  try {
+    const raw = localStorage.getItem('trafego-com-ia-bonus3');
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveConcluidos(set) {
+  localStorage.setItem('trafego-com-ia-bonus3', JSON.stringify([...set]));
+}
+
+function atualizarProgresso(set) {
+  const atual = set.size;
+  const pct = (atual / TOTAL) * 100;
+  document.getElementById('progresso-fill').style.width = pct + '%';
+  document.getElementById('progresso-atual').textContent = atual;
+}
+
+function toggleEtapa(num) {
+  const set = loadConcluidos();
+  const card = document.getElementById('etapa-' + num);
+  if (set.has(num)) {
+    set.delete(num);
+    card.classList.remove('concluido');
+    card.querySelector('.btn-concluido').textContent = 'Marcar como concluído';
+  } else {
+    set.add(num);
+    card.classList.add('concluido');
+    card.querySelector('.btn-concluido').textContent = 'Concluído';
+  }
+  saveConcluidos(set);
+  atualizarProgresso(set);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const set = loadConcluidos();
+  set.forEach(num => {
+    const card = document.getElementById('etapa-' + num);
+    if (card) {
+      card.classList.add('concluido');
+      card.querySelector('.btn-concluido').textContent = 'Concluído';
+    }
+  });
+  atualizarProgresso(set);
+});
+</script>
+
+</body>
+</html>
